@@ -4,7 +4,7 @@
 #include <ws2tcpip.h>
 #include <sstream>
 #include "game.hpp"
-constexpr int port=39182;
+constexpr int port=39183;
 inline void nonblock(SOCKET s){
     u_long flag=1;
     if(ioctlsocket(s,FIONBIO,&flag))exit(2);

@@ -24,108 +24,140 @@ void parse(string line){
         getline(in,chat);
     }
 }
-using Color=COLORREF;
-const Color bg=RGB(13,17,34),panel=RGB(28,36,60),white=RGB(241,245,255),
- muted=RGB(158,176,207),mint=RGB(78,239,188),gold=RGB(255,185,69),
- pink=RGB(255,103,133),blue=RGB(116,162,255);
-HDC dc;
-void box(int x,int y,int w,int h,Color c){
-    RECT r{x,y,x+w,y+h};
-    SetDCBrushColor(dc,c);
-    FillRect(dc,&r,(HBRUSH)GetStockObject(DC_BRUSH));
+#include "arcade.hpp"
+int level=2,hover=-1;
+enum Action { Easy=4,Normal,Hard,Join,Bot,Watch,Back };
+struct Button {int x,y,w,h;};
+constexpr Button buttons[]={
+    {4,67,108,14},{4,82,108,14},{4,97,108,14},{4,112,108,14},
+    {5,164,74,17},{83,164,74,17},{161,164,74,17},
+    {5,186,74,19},{83,186,74,19},{161,186,74,19},{45,105,150,17}
+};
+bool enabled(int a){
+    if(room>=0)return a==Back && state!=2;
+    if(a==Back)return false;
+    if(a==Join)return statuses[selected]<2;
+    if(a==Bot)return statuses[selected]==0;
+    if(a==Watch)return statuses[selected]!=0;
+    return a>=0 && a<Join;
 }
-void label(int x,int y,string s,int size=20,Color c=white){
-    auto f=CreateFontA(-size,0,0,0,FW_BOLD,0,0,0,DEFAULT_CHARSET,0,0,CLEARTYPE_QUALITY,0,"Consolas");
-    auto old=SelectObject(dc,f);
-    SetTextColor(dc,c);TextOutA(dc,x,y,s.data(),int(s.size()));
-    SelectObject(dc,old);DeleteObject(f);
+int hit(int x,int y){
+    for(int i=0;i<=Back;i++){
+        auto b=buttons[i];
+        if(enabled(i) && x>=b.x && x<b.x+b.w && y>=b.y && y<b.y+b.h)return i;
+    }
+    return -1;
 }
-int X(int i){return 60+40*i;}
-int Y(int j){return 148+85*j;}
+void activate(int a){
+    if(!enabled(a))return;
+    if(a<4)selected=a;
+    else if(a<=Hard)level=a-Easy+1;
+    else if(a==Back)linkToServer.out+="EXIT\n";
+    else linkToServer.out+=string(a==Bot?"BOT ":a==Watch?"WATCH ":"JOIN ")+
+        to_string(selected)+" "+nick+(a==Bot?" "+to_string(level):"")+"\n";
+}
+void button(int a,string text,bool chosen=false){
+    auto b=buttons[a];
+    Color c=!enabled(a)?RGB(95,95,115):chosen?yellow:hover==a?cyan:white;
+    box(b.x,b.y,b.w,b.h,c);
+    box(b.x+1,b.y+1,b.w-2,b.h-2,hover==a && enabled(a)?RGB(0,0,120):0);
+    label(b.x+(b.w-int(text.size())*6)/2,b.y+(b.h-7)/2,text,c);
+}
+int X(int i){
+    static const int pos[]={12,31,38,45,52,59,68,80,103,110,117,124,131,140,152,175,182,189,196,203,224};
+    return pos[i];
+}
+int Y(int j){return 39+34*j;}
 void draw(){
-    SetBkMode(dc,TRANSPARENT);
-    box(0,0,920,680,bg);
+    box(0,0,240,240,0);
     if(room<0){
-        label(54,44,"STACK SHIFT",64,mint);
-        label(58,125,"KITCHEN LEAGUE   /   "+nick,22,gold);
+        sprite(28,14,0);sprite(196,14,2);
+        centered(15,"STACK SHIFT",red,2);
+        centered(35,"1UP "+nick,white);
         const char* title[]={"OPEN","WAITING","LIVE","FINISHED"};
+        label(14,55,"ROOM",cyan);label(133,55,"HI-SCORE",red);
         for(int i=0;i<4;i++){
-            int y=200+78*i;
-            box(56,y,455,64,panel);
-            if(i==selected)box(56,y,6,64,mint);
-            label(80,y+18,to_string(i+1)+"   Kitchen 0"+to_string(i+1),24);
-            label(348,y+20,title[statuses[i]],20,i==selected?mint:muted);
+            button(i,to_string(i+1)+"  "+title[statuses[i]],i==selected);
         }
-        box(540,200,320,298,panel);
-        label(565,220,"TOP FIVE",26,gold);
-        int y=275;
-        if(scores.empty())label(565,y,"No scores yet",20,muted);
-        for(auto s:scores){label(565,y,s);y+=40;}
-        label(56,536,"1-4  Select    ENTER  Join    B  Play CPU    V  Watch",23,mint);
-        label(56,590,"Walk across all five tiles to drop a layer. Highest score wins.",20);
-        label(56,625,"Arrows  Move     Space  Pepper     T  Chat     Esc  Leave",20,muted);
+        int y=71;
+        if(scores.empty())label(133,y,"000000",white);
+        for(auto s:scores){
+            auto pos=s.find(' ');
+            label(121,y,s.substr(0,min(pos,size_t(10))),white);
+            label(189,y,s.substr(pos+4),yellow);
+            y+=12;
+        }
+        box(7,140,226,2,blue);
+        for(int i=0;i<4;i++)food(20+56*i,135,i);
+        centered(151,"CPU DIFFICULTY",green);
+        button(Easy,"EASY",level==1);
+        button(Normal,"NORMAL",level==2);
+        button(Hard,"HARD",level==3);
+        button(Join,"ENTER JOIN");
+        button(Bot,"B VS CPU");
+        button(Watch,"V WATCH");
+        centered(212,"1-4 ROOM    LEFT/RIGHT LEVEL",cyan);
+        centered(226,"ARROWS MOVE    SPACE PEPPER",white);
         return;
     }
-    for(int i=0;i<2;i++){
-        int x=22+540*i;
-        auto a=g.p[i];
-        box(x,14,336,72,panel);
-        label(x+12,21,names[i]+(id==i?" * ":"   ")+to_string(a.score),24,i?gold:mint);
-        label(x+12,54,"Pepper "+to_string(a.pepper)+(a.crushed?"   [Crusher]":""),18);
-    }
-    label(404,18,to_string((g.ticks+9)/10)+" s",30);
-    label(398,57,id<0?"SPECTATOR":"ROOM 0"+to_string(room+1),18,muted);
+    label(10,1,"1UP",red);label(63,1,"HI-SCORE",red);
+    label(137,1,"2UP",red);label(194,1,"PEPPER",green);
+    int hi=scores.empty()?0:atoi(scores.front().substr(scores.front().find(' ')).c_str());
+    label(10,10,to_string(g.p[0].score));
+    label(63,10,to_string(max({hi,g.p[0].score,g.p[1].score})));
+    label(137,10,to_string(g.p[1].score));
+    label(202,10,to_string(g.p[0].pepper),white);
+    label(217,10,to_string(g.p[1].pepper),cyan);
     for(int i:{0,7,14,20}){
         int x=X(i);
-        for(int y=Y(0);y<Y(4);y+=17)box(x-10,y,20,3,RGB(56,77,112));
-        for(int dx:{-12,9})box(x+dx,Y(0),3,340,blue);
+        for(int y=Y(0)+2;y<Y(4);y+=2)box(x-5,y,10,1,white);
     }
-    for(int i=0;i<5;i++){
-        box(32,Y(i),856,9,panel);
-        box(32,Y(i),856,2,muted);
+    for(int j=0;j<5;j++){
+        box(4,Y(j),228,2,blue);
+        for(int i:{0,7,14,20})box(X(i)-8,Y(j),16,2,cyan);
     }
-    for(int i:{3,10,17}){
-        box(X(i)-110,574,220,6,white);
-        box(X(i)-94,580,188,5,blue);
+    for(int x:{45,117,189}){
+        box(x-17,204,34,1,white);
+        box(x-18,202,1,2,white);box(x+17,202,1,2,white);
     }
     for(int i=0;i<9;i++){
         auto l=g.layer[i];
-        int x=X(center(i))-100,y=l.y==5?538+i%3*12:Y(l.y)-9;
-        Color color=i%3==1?mint:gold;
-        box(x,y,200,11,color);
-        box(x+3,y+8,194,3,i%3==1?RGB(31,160,119):RGB(211,106,42));
-        if(i%3==0)for(int j=0;j<10;j++)box(x+8+j*20,y+2,5,3,white);
-        if(l.y<5)for(int j=0;j<5;j++){
-            box(x+j*40,y,2,11,bg);
-            if(l.mask&(1<<j))box(x+3+j*40,y+1,35,7,panel);
-        }
+        food(X(center(i))-16,l.y==5?183+i%3*7:Y(l.y)-5,i==4?3:i%3,l.mask);
     }
-    for(int i=0;i<4;i++){
-        Actor a=i<2?g.p[i]:g.enemy[i-2];
-        int x=X(a.x),y=Y(a.y)-38;
-        if(i<2 && !distanceTo(g.p[0],g.p[1]))x+=i?14:-14;
-        Color c=a.timer?muted:i==0?mint:i==1?gold:pink;
-        box(x-14,y,28,21,c);
-        box(x-11,y+4,22,10,bg);
-        for(int d:{-7,4}){
-            box(x+d,y+6,4,a.timer?2:6,white);
-            box(x+d-2,y+21,8,6,c);
-            if(i>=2)box(x+d-1,y-6,6,7,c);
-        }
-        if(i<2){box(x-2,y-8,4,8,c);box(x-5,y-10,10,4,white);}
+    for(int i=3;i>=0;i--){
+        auto a=i<2?g.p[i]:g.enemy[i-2];
+        int dx=i<2 && !distanceTo(g.p[0],g.p[1])?(i?5:-5):0;
+        sprite(clamp(X(a.x)-8+dx,0,224),Y(a.y)-16,i,a.timer && (i>=2 || g.ticks%2),a.x>10);
     }
     if(state!=2){
-        box(190,251,540,82,bg);
-        string msg=state==1?"Waiting for player 2":g.p[0].score==g.p[1].score?"Draw":names[g.p[1].score>g.p[0].score]+" wins!";
-        label(230,268,msg,30,mint);
-        label(230,306,"Esc  Return to lobby",17);
+        box(32,86,176,39,0);
+        centered(93,state==1?"WAITING FOR PLAYER 2":g.p[0].score==g.p[1].score?"DRAW":names[g.p[1].score>g.p[0].score]+" WINS!",yellow);
+        button(Back,"ESC RETURN TO LOBBY");
     }
-    label(32,603,typing?"> "+entry+"_":chat,18,mint);
-    label(32,641,"Arrows  Move    Space  Pepper    T  Chat    Esc  Lobby",19,muted);
+    label(3,209,(id==0?">":" ")+names[0]+(g.p[0].crushed?"*":""),white);
+    centered(209,to_string((g.ticks+9)/10)+" S",yellow);
+    label(153,209,(id==1?">":" ")+names[1]+(g.p[1].crushed?"*":""),cyan);
+    string msg=typing?"> "+entry+"_":chat==" -"?string(id<0?"WATCH":"ROOM "+to_string(room+1))+"   T CHAT   ESC LOBBY":chat;
+    centered(220,msg.substr(0,39),green);
+    if(msg.size()>39)centered(230,msg.substr(39),green);
 }
 void key(int k){linkToServer.out+="KEY "+to_string(k)+"\n";}
 LRESULT CALLBACK proc(HWND h,UINT m,WPARAM w,LPARAM l){
     switch(m){
+    case WM_MOUSELEAVE:hover=-1;return 0;
+    case WM_MOUSEMOVE:
+    case WM_LBUTTONDOWN:{
+        RECT area{};
+        GetClientRect(h,&area);
+        if(!area.right || !area.bottom)return 0;
+        hover=hit(LOWORD(l)*240/area.right,HIWORD(l)*240/area.bottom);
+        TRACKMOUSEEVENT track{sizeof(track),TME_LEAVE,h,0};
+        TrackMouseEvent(&track);
+        SetCursor(LoadCursor(nullptr,hover>=0?IDC_HAND:IDC_ARROW));
+        if(m==WM_LBUTTONDOWN)activate(hover);
+        InvalidateRect(h,nullptr,FALSE);
+        return 0;
+    }
     case WM_TIMER:{
         if(!linkToServer.pump()){
             KillTimer(h,1);MessageBoxA(h,"Disconnected","Stack Shift",0);DestroyWindow(h);return 0;
@@ -148,9 +180,10 @@ LRESULT CALLBACK proc(HWND h,UINT m,WPARAM w,LPARAM l){
     case WM_KEYDOWN:
         if(typing){if(w==VK_ESCAPE)typing=false;return 0;}
         if(room<0){
-            if(w>='1' && w<='4')selected=int(w-'1');
-            if(w==VK_RETURN || w=='B'||w=='V')
-                linkToServer.out+=string(w=='B'?"BOT ":w=='V'?"WATCH ":"JOIN ")+to_string(selected)+" "+nick+"\n";
+            if(w>='1' && w<='4')activate(int(w-'1'));
+            if(w==VK_LEFT)level=max(1,level-1);
+            if(w==VK_RIGHT)level=min(3,level+1);
+            if(w==VK_RETURN || w=='B'||w=='V')activate(w=='B'?Bot:w=='V'?Watch:Join);
         }else if(w==VK_ESCAPE)linkToServer.out+="EXIT\n";
         else if(w==VK_SPACE && !(l&(1LL<<30)))key(8);
         else if(w>=VK_LEFT && w<=VK_DOWN){
@@ -161,9 +194,13 @@ LRESULT CALLBACK proc(HWND h,UINT m,WPARAM w,LPARAM l){
         PAINTSTRUCT ps;
         auto screen=BeginPaint(h,&ps);
         dc=CreateCompatibleDC(screen);
-        auto bmp=CreateCompatibleBitmap(screen,920,680);
+        auto bmp=CreateCompatibleBitmap(screen,240,240);
         auto old=SelectObject(dc,bmp);
-        draw();BitBlt(screen,0,0,920,680,dc,0,0,SRCCOPY);
+        RECT area{};
+        GetClientRect(h,&area);
+        draw();
+        SetStretchBltMode(screen,COLORONCOLOR);
+        StretchBlt(screen,0,0,area.right,area.bottom,dc,0,0,240,240,SRCCOPY);
         SelectObject(dc,old);DeleteObject(bmp);DeleteDC(dc);EndPaint(h,&ps);return 0;
     }
     case WM_DESTROY:PostQuitMessage(0);return 0;
@@ -190,7 +227,10 @@ int WINAPI WinMain(HINSTANCE instance,HINSTANCE,LPSTR args,int){
     wc.hInstance=instance;wc.lpfnWndProc=proc;wc.lpszClassName="StackShift";
     wc.hCursor=LoadCursor(nullptr,IDC_ARROW);
     RegisterClassA(&wc);
-    RECT r{0,0,920,680};
+    RECT work{};
+    SystemParametersInfo(SPI_GETWORKAREA,0,&work,0);
+    int scale=clamp(int(work.bottom-work.top-50)/240,1,4);
+    RECT r{0,0,240*scale,240*scale};
     DWORD style=WS_CAPTION|WS_SYSMENU|WS_MINIMIZEBOX;
     AdjustWindowRect(&r,style,FALSE);
     auto h=CreateWindowA(wc.lpszClassName,"Stack Shift",style|WS_VISIBLE,CW_USEDEFAULT,CW_USEDEFAULT,r.right-r.left,r.bottom-r.top,nullptr,nullptr,instance,nullptr);

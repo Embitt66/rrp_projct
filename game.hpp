@@ -35,12 +35,23 @@ struct Game {
     Layer layer[9];
     int ticks=1200;
     Game(){for(int i=0;i<9;i++)layer[i].y=i%3;}
+    int difficulty=2;
     int botKey(){
-        int best=100,key=0;
+        int best=1000,key=0;
         for(int i=0;i<9;i++)if(layer[i].y<5)
             for(int j=0;j<5;j++)if(!(layer[i].mask&(1<<j))){
                 Actor target{center(i)-2+j,layer[i].y};
                 int d=distanceTo(p[1],target);
+                if(difficulty==3){
+                    // Account for the detour to a ladder and prefer nearly finished layers.
+                    if(target.y!=p[1].y){
+                        int walk=100;
+                        for(int x:{0,7,14,20})
+                            walk=min(walk,abs(p[1].x-x)+abs(target.x-x));
+                        d=walk+abs(target.y-p[1].y);
+                    }
+                    for(int bits=layer[i].mask;bits;bits&=bits-1)--d;
+                }
                 if(d<best){best=d;key=chase(p[1],target);}
             }
         return key;
@@ -61,8 +72,12 @@ struct Game {
         if(!ticks)return;
         --ticks;
         if(bot){
-            k1=botKey();
-            for(auto e:enemy)if(!e.timer && distanceTo(p[1],e)<=1)k1|=8;
+            k1=0;
+            if(difficulty==1 ? ticks%5==0 || ticks%5==2 : difficulty==3 || ticks%2==0){
+                k1=botKey();
+                for(auto e:enemy)if(difficulty>1 && !e.timer &&
+                    distanceTo(p[1],e)<=(difficulty==3?3:1))k1|=8;
+            }
         }
         for(auto &e:enemy)if(e.timer)--e.timer;
         for(int n=0;n<2;n++){

@@ -37,11 +37,22 @@ void command(Peer &c,string line){
            name.find_first_not_of("abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789_")!=string::npos)return;
         auto &m=rooms[r];
         int state=m.state();
+        int level=2;
+        if(op=="BOT"){
+            string value;
+            if(in>>value){
+                if(value!="1" && value!="2" && value!="3")return;
+                level=value[0]-'0';
+            }
+        }
         if(op=="WATCH" && state)c.id=-1;
         else if((op=="JOIN" && state<2)||(op=="BOT" && !state)){
             c.id=state;
             m.name[c.id]=name;
-            if(op=="BOT"){m.bot=true;m.name[1]="CPU";}
+            if(op=="BOT"){
+                m.bot=true;m.g.difficulty=level;
+                m.name[1]=level==1?"CPU-EASY":level==2?"CPU-NORMAL":"CPU-HARD";
+            }
         }else return;
         c.name=name;c.room=r;
     }else{
