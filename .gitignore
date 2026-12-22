@@ -1,2 +1,8 @@
 build/
 scores.txt
+
+users.json*
+identity.bin*
+server.pub
+demo-data/
+release/
