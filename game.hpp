@@ -35,6 +35,7 @@ struct Game {
     Layer layer[9];
     int ticks=1200;
     Game(){for(int i=0;i<9;i++)layer[i].y=i%3;}
+    int burgers[2]={},hits[2]={},stuns[2]={};
     int difficulty=2;
     int botKey(){
         int best=1000,key=0;
@@ -60,6 +61,7 @@ struct Game {
         auto &l=layer[i];
         ++l.y;
         l.mask=0;
+        if(i%3==0 && l.y==5)++burgers[&a==&p[1]];
         a.score+=l.y==5?100:30;
         for(auto &e:enemy)if(e.y==l.y && abs(e.x-center(i))<=2){
             a.score+=75;
@@ -87,7 +89,7 @@ struct Game {
             if(a.timer)--a.timer;
             if((k&8)&&a.pepper){
                 --a.pepper;
-                for(auto &e:enemy)if(distanceTo(a,e)<=4)e.timer=35;
+                for(auto &e:enemy)if(distanceTo(a,e)<=4){if(!e.timer)++stuns[id];e.timer=35;}
             }
             moveOne(a,k&7);
             for(int i=0;i<9;i++){
@@ -107,6 +109,7 @@ struct Game {
                 for(int id=0;id<2;id++){
                     auto &a=p[id];
                     if(!a.timer && !distanceTo(a,e)){
+                        ++hits[id];
                         a.score=max(0,a.score-50);
                         a.x=id?20:0;a.y=0;a.timer=25;
                     }

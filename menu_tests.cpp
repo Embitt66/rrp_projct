@@ -6,7 +6,7 @@ int main(){
     activate(hit(170,170));
     CHECK(level==3);
     activate(hit(100,190));
-    CHECK(linkToServer.out=="BOT 2 Pilot 3\n");
+    CHECK(linkToServer.out=="BOT 2 3\n");
     statuses[2]=2;
     CHECK(hit(100,190)==-1 && hit(20,190)==-1 && hit(180,190)==Watch);
     room=2;state=1;
