@@ -1,0 +1,19 @@
+{
+  "structure": {
+    "events": 0,
+    "variables": 91,
+    "stocks": 11,
+    "links": 189,
+    "flow_topology": "passed",
+    "dependencies": "passed"
+  },
+  "unique_object_ids": 422,
+  "experiments": [
+    "Simulation",
+    "JointSweep",
+    "JointRefinement",
+    "EquilibriumCheck"
+  ],
+  "final_equilibrium_profit": 1559677.3918936187,
+  "native_anylogic_build": "not available"
+}

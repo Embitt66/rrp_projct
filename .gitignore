@@ -6,3 +6,7 @@ identity.bin*
 server.pub
 demo-data/
 release/
+
+# Python cache
+__pycache__/
+*.py[cod]

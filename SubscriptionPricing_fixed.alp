@@ -1,0 +1,2671 @@
+<?xml version="1.0" encoding="UTF-8"?><!--
+*************************************************
+	         AnyLogic Project File
+*************************************************
+--><AnyLogicWorkspace WorkspaceVersion="1.9" AnyLogicVersion="8.9.10.0" AlpVersion="8.9.10">
+<Model>
+
+	<Id>1796806974117</Id>
+	<Name><![CDATA[SubscriptionPricing]]></Name>
+	<EngineVersion>6</EngineVersion>
+	<JavaPackageName><![CDATA[subscriptionpricing]]></JavaPackageName>
+	<ModelTimeUnit><![CDATA[Month]]></ModelTimeUnit>
+	<Folders>
+	</Folders>
+	<ActiveObjectClasses>
+		<!--   =========   Active Object Class   ========  -->
+		<ActiveObjectClass>
+
+			<Id>1796806974121</Id>
+			<Name><![CDATA[Main]]></Name>
+			<Generic>false</Generic>
+			<GenericParameter>
+
+				<Id>1796806974124</Id>
+				<Name><![CDATA[1796806974124]]></Name>
+				<GenericParameterValue Class="CodeValue">
+					<Code><![CDATA[T extends Agent]]></Code>
+				</GenericParameterValue>
+				<GenericParameterLabel><![CDATA[Generic parameter:]]></GenericParameterLabel>
+			</GenericParameter>
+			<FlowChartsUsage>ENTITY</FlowChartsUsage>
+			<SamplesToKeep>100</SamplesToKeep>
+			<LimitNumberOfArrayElements>false</LimitNumberOfArrayElements>
+			<ElementsLimitValue>100</ElementsLimitValue>
+			<MakeDefaultViewArea>true</MakeDefaultViewArea>
+			<SceneGridColor/>
+			<SceneBackgroundColor>-4144960</SceneBackgroundColor>
+            <EnvironmentResourceRef/>
+            <EnvironmentType>NONE</EnvironmentType>
+            <EnvironmentRotationX>0</EnvironmentRotationX>
+            <EnvironmentRotationY>0</EnvironmentRotationY>
+            <EnvironmentRotationZ>0</EnvironmentRotationZ>
+            <EnvironmentIntensity>1</EnvironmentIntensity>
+			<AgentProperties>
+				<EnvironmentDefinesInitialLocation>true</EnvironmentDefinesInitialLocation>
+				<RotateAnimationTowardsMovement>true</RotateAnimationTowardsMovement>
+				<RotateAnimationVertically>false</RotateAnimationVertically>
+				<VelocityCode Class="CodeUnitValue">
+					<Code><![CDATA[10]]></Code>
+					<Unit Class="SpeedUnits"><![CDATA[MPS]]></Unit>
+				</VelocityCode>
+				<MessageType><![CDATA[Object]]></MessageType>
+				<PhysicalLength Class="CodeUnitValue">
+					<Code><![CDATA[1]]></Code>
+					<Unit Class="LengthUnits"><![CDATA[METER]]></Unit>
+				</PhysicalLength>
+				<PhysicalWidth Class="CodeUnitValue">
+					<Code><![CDATA[1]]></Code>
+					<Unit Class="LengthUnits"><![CDATA[METER]]></Unit>
+				</PhysicalWidth>
+				<PhysicalHeight Class="CodeUnitValue">
+					<Code><![CDATA[1]]></Code>
+					<Unit Class="LengthUnits"><![CDATA[METER]]></Unit>
+				</PhysicalHeight>
+			</AgentProperties>
+			<EnvironmentProperties>
+				<EnableSteps>false</EnableSteps>
+				<StepDurationCode Class="CodeUnitValue">
+					<Code><![CDATA[1.0]]></Code>
+					<Unit Class="TimeUnits"><![CDATA[SECOND]]></Unit>
+				</StepDurationCode>
+				<SpaceType>CONTINUOUS</SpaceType>
+				<WidthCode><![CDATA[500]]></WidthCode>
+				<HeightCode><![CDATA[500]]></HeightCode>
+				<ZHeightCode><![CDATA[0]]></ZHeightCode>
+				<ColumnsCountCode><![CDATA[100]]></ColumnsCountCode>
+				<RowsCountCode><![CDATA[100]]></RowsCountCode>
+				<NeigborhoodType>MOORE</NeigborhoodType>
+				<LayoutType>USER_DEF</LayoutType>
+				<NetworkType>USER_DEF</NetworkType>
+				<ConnectionsPerAgentCode><![CDATA[2]]></ConnectionsPerAgentCode>
+				<ConnectionsRangeCode><![CDATA[50]]></ConnectionsRangeCode>
+				<NeighborLinkFractionCode><![CDATA[0.95]]></NeighborLinkFractionCode>
+				<MCode><![CDATA[10]]></MCode>
+				<LineStyle>SOLID</LineStyle>
+				<LineWidth>1</LineWidth>
+				<LineColor>-16777216</LineColor>
+				<LineZOrder>UNDER_AGENTS</LineZOrder>
+				<LineArrow>NONE</LineArrow>
+				<LineArrowPosition>END</LineArrowPosition>
+			</EnvironmentProperties>
+			<DatasetsCreationProperties>
+				<AutoCreate>true</AutoCreate>
+
+					<Id>1796806974120</Id>
+					<OccurrenceAtTime>true</OccurrenceAtTime>
+					<OccurrenceDate>1796889600000</OccurrenceDate>
+					<OccurrenceTime Class="CodeUnitValue">
+						<Code><![CDATA[0]]></Code>
+						<Unit Class="TimeUnits"><![CDATA[SECOND]]></Unit>
+					</OccurrenceTime>
+					<RecurrenceCode Class="CodeUnitValue">
+						<Code><![CDATA[1]]></Code>
+						<Unit Class="TimeUnits"><![CDATA[SECOND]]></Unit>
+					</RecurrenceCode>
+			</DatasetsCreationProperties>
+			<ScaleRuler>
+
+				<Id>1796806974122</Id>
+				<Name><![CDATA[scale]]></Name>
+				<X>0</X><Y>-150</Y>
+				<PublicFlag>false</PublicFlag>
+				<PresentationFlag>false</PresentationFlag>
+				<ShowLabel>false</ShowLabel>
+				<DrawMode>SHAPE_DRAW_2D3D</DrawMode>
+				<Length>100</Length>
+				<Rotation>0</Rotation>
+				<ScaleType>BASED_ON_LENGTH</ScaleType>
+				<ModelLength>10</ModelLength>
+				<LengthUnits>METER</LengthUnits>
+				<Scale>10</Scale>
+				<InheritedFromParentAgentType>true</InheritedFromParentAgentType>
+			</ScaleRuler>
+			<CurrentLevel>1796806974125</CurrentLevel>
+			<Variables>
+				<Variable Class="Parameter">
+					<Id>1760000000003</Id>
+					<Name><![CDATA[Price]]></Name>
+					<X>100</X><Y>310</Y>
+					<Label><X>-30</X><Y>15</Y></Label>
+					<PublicFlag>true</PublicFlag>
+					<PresentationFlag>true</PresentationFlag>
+					<ShowLabel>true</ShowLabel>
+					<Properties SaveInSnapshot="true" ModificatorType="STATIC">
+						<Type><![CDATA[double]]></Type>
+						<UnitType><![CDATA[NONE]]></UnitType>
+						<SdArray>false</SdArray>
+						<DefaultValue Class="CodeValue">
+							<Code><![CDATA[15]]></Code>
+						</DefaultValue>
+						<ParameterEditor>
+							<Id>1760000000100</Id>
+							<Label><![CDATA[Price]]></Label>
+							<EditorContolType>TEXT_BOX</EditorContolType>
+							<MinSliderValue><![CDATA[0]]></MinSliderValue>
+							<MaxSliderValue><![CDATA[100]]></MaxSliderValue>
+							<DelimeterType>NO_DELIMETER</DelimeterType>
+						</ParameterEditor>
+					</Properties>
+				</Variable>
+				<Variable Class="AuxVariable">
+					<Id>1760000000004</Id>
+					<Name><![CDATA[RefPrice]]></Name>
+					<Unit/>
+					<X>100</X><Y>430</Y>
+					<Label><X>-30</X><Y>15</Y></Label>
+					<PublicFlag>true</PublicFlag>
+					<PresentationFlag>true</PresentationFlag>
+					<ShowLabel>true</ShowLabel>
+					<Properties External="false" Constant="true" Array="false">
+						<Formula><![CDATA[0]]></Formula>
+						<Value><![CDATA[30]]></Value>
+						<Color/>
+					</Properties>
+				</Variable>
+				<Variable Class="AuxVariable">
+					<Id>1760000000005</Id>
+					<Name><![CDATA[MarketSize]]></Name>
+					<Unit/>
+					<X>100</X><Y>50</Y>
+					<Label><X>-30</X><Y>15</Y></Label>
+					<PublicFlag>true</PublicFlag>
+					<PresentationFlag>true</PresentationFlag>
+					<ShowLabel>true</ShowLabel>
+					<Properties External="false" Constant="true" Array="false">
+						<Formula><![CDATA[0]]></Formula>
+						<Value><![CDATA[100000]]></Value>
+						<Color/>
+					</Properties>
+				</Variable>
+				<Variable Class="AuxVariable">
+					<Id>1760000000006</Id>
+					<Name><![CDATA[InvestmentShare]]></Name>
+					<Unit/>
+					<X>430</X><Y>310</Y>
+					<Label><X>-30</X><Y>15</Y></Label>
+					<PublicFlag>true</PublicFlag>
+					<PresentationFlag>true</PresentationFlag>
+					<ShowLabel>true</ShowLabel>
+					<Properties External="false" Constant="true" Array="false">
+						<Formula><![CDATA[0]]></Formula>
+						<Value><![CDATA[0.3]]></Value>
+						<Color/>
+					</Properties>
+				</Variable>
+				<Variable Class="AuxVariable">
+					<Id>1760000000007</Id>
+					<Name><![CDATA[AdShare]]></Name>
+					<Unit/>
+					<X>650</X><Y>310</Y>
+					<Label><X>-30</X><Y>15</Y></Label>
+					<PublicFlag>true</PublicFlag>
+					<PresentationFlag>true</PresentationFlag>
+					<ShowLabel>true</ShowLabel>
+					<Properties External="false" Constant="true" Array="false">
+						<Formula><![CDATA[0]]></Formula>
+						<Value><![CDATA[0.6]]></Value>
+						<Color/>
+					</Properties>
+				</Variable>
+				<Variable Class="AuxVariable">
+					<Id>1760000000008</Id>
+					<Name><![CDATA[WOM_Rate]]></Name>
+					<Unit/>
+					<X>300</X><Y>50</Y>
+					<Label><X>-30</X><Y>15</Y></Label>
+					<PublicFlag>true</PublicFlag>
+					<PresentationFlag>true</PresentationFlag>
+					<ShowLabel>true</ShowLabel>
+					<Properties External="false" Constant="true" Array="false">
+						<Formula><![CDATA[0]]></Formula>
+						<Value><![CDATA[0.15]]></Value>
+						<Color/>
+					</Properties>
+				</Variable>
+				<Variable Class="AuxVariable">
+					<Id>1760000000009</Id>
+					<Name><![CDATA[AdEffectiveness]]></Name>
+					<Unit/>
+					<X>500</X><Y>50</Y>
+					<Label><X>-30</X><Y>15</Y></Label>
+					<PublicFlag>true</PublicFlag>
+					<PresentationFlag>true</PresentationFlag>
+					<ShowLabel>true</ShowLabel>
+					<Properties External="false" Constant="true" Array="false">
+						<Formula><![CDATA[0]]></Formula>
+						<Value><![CDATA[0.01]]></Value>
+						<Color/>
+					</Properties>
+				</Variable>
+				<Variable Class="AuxVariable">
+					<Id>1760000000010</Id>
+					<Name><![CDATA[BaseChurn]]></Name>
+					<Unit/>
+					<X>700</X><Y>50</Y>
+					<Label><X>-30</X><Y>15</Y></Label>
+					<PublicFlag>true</PublicFlag>
+					<PresentationFlag>true</PresentationFlag>
+					<ShowLabel>true</ShowLabel>
+					<Properties External="false" Constant="true" Array="false">
+						<Formula><![CDATA[0]]></Formula>
+						<Value><![CDATA[0.025]]></Value>
+						<Color/>
+					</Properties>
+				</Variable>
+				<Variable Class="AuxVariable">
+					<Id>1760000000011</Id>
+					<Name><![CDATA[CostPerUser]]></Name>
+					<Unit/>
+					<X>850</X><Y>310</Y>
+					<Label><X>-30</X><Y>15</Y></Label>
+					<PublicFlag>true</PublicFlag>
+					<PresentationFlag>true</PresentationFlag>
+					<ShowLabel>true</ShowLabel>
+					<Properties External="false" Constant="true" Array="false">
+						<Formula><![CDATA[0]]></Formula>
+						<Value><![CDATA[3]]></Value>
+						<Color/>
+					</Properties>
+				</Variable>
+				<Variable Class="AuxVariable">
+					<Id>1760000000012</Id>
+					<Name><![CDATA[FixedCosts]]></Name>
+					<Unit/>
+					<X>850</X><Y>430</Y>
+					<Label><X>-30</X><Y>15</Y></Label>
+					<PublicFlag>true</PublicFlag>
+					<PresentationFlag>true</PresentationFlag>
+					<ShowLabel>true</ShowLabel>
+					<Properties External="false" Constant="true" Array="false">
+						<Formula><![CDATA[0]]></Formula>
+						<Value><![CDATA[350000]]></Value>
+						<Color/>
+					</Properties>
+				</Variable>
+				<Variable Class="AuxVariable">
+					<Id>1760000000014</Id>
+					<Name><![CDATA[DevelopmentBudget]]></Name>
+					<Unit/>
+					<X>430</X><Y>390</Y>
+					<Label><X>-30</X><Y>15</Y></Label>
+					<PublicFlag>true</PublicFlag>
+					<PresentationFlag>true</PresentationFlag>
+					<ShowLabel>true</ShowLabel>
+					<Properties External="false" Constant="false" Array="false">
+						<Formula><![CDATA[Math.min(BaseDevBudget + IncomeFlow * InvestmentShare, Math.max(0, AvailableFunds - PaidOperatingCosts - DebtRepayment))]]></Formula>
+						<Value><![CDATA[0]]></Value>
+						<Color/>
+					</Properties>
+				</Variable>
+				<Variable Class="AuxVariable">
+					<Id>1760000000015</Id>
+					<Name><![CDATA[AdBudget]]></Name>
+					<Unit/>
+					<X>600</X><Y>390</Y>
+					<Label><X>-30</X><Y>15</Y></Label>
+					<PublicFlag>true</PublicFlag>
+					<PresentationFlag>true</PresentationFlag>
+					<ShowLabel>true</ShowLabel>
+					<Properties External="false" Constant="false" Array="false">
+						<Formula><![CDATA[DevelopmentBudget * AdShare]]></Formula>
+						<Value><![CDATA[0]]></Value>
+						<Color/>
+					</Properties>
+				</Variable>
+				<Variable Class="AuxVariable">
+					<Id>1760000000016</Id>
+					<Name><![CDATA[QualBudget]]></Name>
+					<Unit/>
+					<X>430</X><Y>480</Y>
+					<Label><X>-30</X><Y>15</Y></Label>
+					<PublicFlag>true</PublicFlag>
+					<PresentationFlag>true</PresentationFlag>
+					<ShowLabel>true</ShowLabel>
+					<Properties External="false" Constant="false" Array="false">
+						<Formula><![CDATA[DevelopmentBudget * (1 - AdShare)]]></Formula>
+						<Value><![CDATA[0]]></Value>
+						<Color/>
+					</Properties>
+				</Variable>
+				<Variable Class="StockVariable">
+					<Id>1760000000017</Id>
+					<Name><![CDATA[Quality]]></Name>
+					<Unit/>
+					<X>280</X><Y>480</Y>
+					<Label><X>-30</X><Y>15</Y></Label>
+					<PublicFlag>true</PublicFlag>
+					<PresentationFlag>true</PresentationFlag>
+					<ShowLabel>true</ShowLabel>
+					<Properties Array="false">
+					<EquationStyle>classic</EquationStyle>
+					<Width>110</Width>
+					<Height>50</Height>
+						<Expression><![CDATA[QualityImprovement - QualityDecay]]></Expression>
+						<InitialValue><![CDATA[InitialQuality]]></InitialValue>
+						<Color>-4144960</Color>
+					</Properties>
+				</Variable>
+				<Variable Class="AuxVariable">
+					<Id>1760000000018</Id>
+					<Name><![CDATA[Attractiveness]]></Name>
+					<Unit/>
+					<X>100</X><Y>540</Y>
+					<Label><X>-30</X><Y>15</Y></Label>
+					<PublicFlag>true</PublicFlag>
+					<PresentationFlag>true</PresentationFlag>
+					<ShowLabel>true</ShowLabel>
+					<Properties External="false" Constant="false" Array="false">
+						<Formula><![CDATA[Quality * Math.exp(1 - ValidatedPrice / RefPrice)]]></Formula>
+						<Value><![CDATA[0]]></Value>
+						<Color/>
+					</Properties>
+				</Variable>
+				<Variable Class="AuxVariable">
+					<Id>1760000000019</Id>
+					<Name><![CDATA[OpCosts]]></Name>
+					<Unit/>
+					<X>850</X><Y>390</Y>
+					<Label><X>-30</X><Y>15</Y></Label>
+					<PublicFlag>true</PublicFlag>
+					<PresentationFlag>true</PresentationFlag>
+					<ShowLabel>true</ShowLabel>
+					<Properties External="false" Constant="false" Array="false">
+						<Formula><![CDATA[Subscribers * CostPerUser]]></Formula>
+						<Value><![CDATA[0]]></Value>
+						<Color/>
+					</Properties>
+				</Variable>
+				<Variable Class="StockVariable">
+					<Id>1760000000021</Id>
+					<Name><![CDATA[Potential]]></Name>
+					<Unit/>
+					<X>150</X><Y>150</Y>
+					<Label><X>-30</X><Y>-23</Y></Label>
+					<PublicFlag>true</PublicFlag>
+					<PresentationFlag>true</PresentationFlag>
+					<ShowLabel>true</ShowLabel>
+					<Properties Array="false">
+					<EquationStyle>classic</EquationStyle>
+					<Width>100</Width>
+					<Height>50</Height>
+						<Expression><![CDATA[ReturningUsers - NewUsers]]></Expression>
+						<InitialValue><![CDATA[MarketSize]]></InitialValue>
+						<Color>-4144960</Color>
+					</Properties>
+				</Variable>
+				<Variable Class="StockVariable">
+					<Id>1760000000022</Id>
+					<Name><![CDATA[Subscribers]]></Name>
+					<Unit/>
+					<X>650</X><Y>150</Y>
+					<Label><X>-30</X><Y>-23</Y></Label>
+					<PublicFlag>true</PublicFlag>
+					<PresentationFlag>true</PresentationFlag>
+					<ShowLabel>true</ShowLabel>
+					<Properties Array="false">
+					<EquationStyle>classic</EquationStyle>
+					<Width>100</Width>
+					<Height>50</Height>
+						<Expression><![CDATA[NewUsers - Churn]]></Expression>
+						<InitialValue><![CDATA[0]]></InitialValue>
+						<Color>-4144960</Color>
+					</Properties>
+				</Variable>
+				<Variable Class="StockVariable">
+					<Id>1760000000023</Id>
+					<Name><![CDATA[CashBalance]]></Name>
+					<Unit/>
+					<X>1000</X><Y>150</Y>
+					<Label><X>-38</X><Y>-23</Y></Label>
+					<PublicFlag>true</PublicFlag>
+					<PresentationFlag>true</PresentationFlag>
+					<ShowLabel>true</ShowLabel>
+					<Properties Array="false">
+					<EquationStyle>classic</EquationStyle>
+					<Width>110</Width>
+					<Height>50</Height>
+						<Expression><![CDATA[IncomeFlow - ExpensesFlow]]></Expression>
+						<InitialValue><![CDATA[InitialCapital]]></InitialValue>
+						<Color>-4144960</Color>
+					</Properties>
+				</Variable>
+				<Variable Class="Flow">
+					<Id>1760000000024</Id>
+					<Name><![CDATA[NewUsers]]></Name>
+					<Unit/>
+					<X>150</X><Y>150</Y>
+					<Label><X>-30</X><Y>15</Y></Label>
+					<PublicFlag>true</PublicFlag>
+					<PresentationFlag>true</PresentationFlag>
+					<ShowLabel>true</ShowLabel>
+					<Properties SourceId="1760000000021" TargetId="1760000000022" External="false" Constant="false" Array="false">
+						<Formula><![CDATA[Potential * Attractiveness * (AdEffectiveness * AdBudget / (AdBudget + 5000.0) + WOM_Rate * Subscribers / MarketSize)]]></Formula>
+						<Value><![CDATA[0]]></Value>
+						<Color/>
+						<ValveIndex>1</ValveIndex>
+						<Points>
+							<Point><X>0</X><Y>0</Y></Point>
+							<Point><X>250</X><Y>0</Y></Point>
+							<Point><X>500</X><Y>0</Y></Point>
+						</Points>
+					</Properties>
+				</Variable>
+				<Variable Class="Flow">
+					<Id>1760000000025</Id>
+					<Name><![CDATA[Churn]]></Name>
+					<Unit/>
+					<X><![CDATA[650]]></X><Y><![CDATA[150]]></Y>
+					<Label><X>-30</X><Y>15</Y></Label>
+					<PublicFlag>true</PublicFlag>
+					<PresentationFlag>true</PresentationFlag>
+					<ShowLabel>true</ShowLabel>
+					<Properties SourceId="1760000000022" TargetId="1800000000022" External="false" Constant="false" Array="false">
+						<Formula><![CDATA[Subscribers * Math.min(1.0, BaseChurn * (1.5 - Quality) * Math.exp(Math.min(ValidatedPrice / RefPrice - 1, 50)))]]></Formula>
+						<Value><![CDATA[0]]></Value>
+						<Color/>
+						<ValveIndex>1</ValveIndex>
+						<Points>
+							<Point><X><![CDATA[0]]></X><Y><![CDATA[0]]></Y></Point>
+							<Point><X><![CDATA[0]]></X><Y><![CDATA[115]]></Y></Point>
+							<Point><X><![CDATA[0]]></X><Y><![CDATA[230]]></Y></Point>
+						</Points>
+					</Properties>
+				</Variable>
+				<Variable Class="Flow">
+					<Id>1760000000026</Id>
+					<Name><![CDATA[IncomeFlow]]></Name>
+					<Unit/>
+					<X>800</X><Y>150</Y>
+					<Label><X>-35</X><Y>18</Y></Label>
+					<PublicFlag>true</PublicFlag>
+					<PresentationFlag>true</PresentationFlag>
+					<ShowLabel>true</ShowLabel>
+					<Properties TargetId="1760000000023" External="false" Constant="false" Array="false">
+						<Formula><![CDATA[ValidatedPrice * Subscribers]]></Formula>
+						<Value><![CDATA[0]]></Value>
+						<Color/>
+						<ValveIndex>1</ValveIndex>
+						<Points>
+							<Point><X>0</X><Y>0</Y></Point>
+							<Point><X>100</X><Y>0</Y></Point>
+							<Point><X>200</X><Y>0</Y></Point>
+						</Points>
+					</Properties>
+				</Variable>
+				<Variable Class="Flow">
+					<Id>1760000000101</Id>
+					<Name><![CDATA[ExpensesFlow]]></Name>
+					<Unit/>
+					<X>1000</X><Y>150</Y>
+					<Label><X>-35</X><Y>18</Y></Label>
+					<PublicFlag>true</PublicFlag>
+					<PresentationFlag>true</PresentationFlag>
+					<ShowLabel>true</ShowLabel>
+					<Properties SourceId="1760000000023" External="false" Constant="false" Array="false">
+						<Formula><![CDATA[PaidOperatingCosts + DebtRepayment + DevelopmentBudget]]></Formula>
+						<Value><![CDATA[0]]></Value>
+						<Color/>
+						<ValveIndex>1</ValveIndex>
+						<Points>
+							<Point><X>0</X><Y>0</Y></Point>
+							<Point><X>110</X><Y>0</Y></Point>
+							<Point><X>220</X><Y>0</Y></Point>
+						</Points>
+					</Properties>
+				</Variable>
+				<Variable Class="AuxVariable">
+					<Id>1760000000110</Id>
+					<Name><![CDATA[BaseDevBudget]]></Name>
+					<Unit/>
+					<X>310</X><Y>310</Y>
+					<Label><X>-30</X><Y>15</Y></Label>
+					<PublicFlag>true</PublicFlag>
+					<PresentationFlag>true</PresentationFlag>
+					<ShowLabel>true</ShowLabel>
+					<Properties External="false" Constant="true" Array="false">
+						<Formula><![CDATA[0]]></Formula>
+						<Value><![CDATA[50000]]></Value>
+						<Color/>
+					</Properties>
+				</Variable>
+			<Variable Class="AuxVariable">
+					<Id><![CDATA[1800000000001]]></Id>
+					<Name><![CDATA[InitialCapital]]></Name>
+					<Unit/>
+					<X><![CDATA[100]]></X><Y><![CDATA[930]]></Y>
+					<Label><X>-30</X><Y>15</Y></Label>
+					<PublicFlag>true</PublicFlag>
+					<PresentationFlag>true</PresentationFlag>
+					<ShowLabel>true</ShowLabel>
+					<Properties External="false" Constant="true" Array="false">
+						<Formula><![CDATA[0]]></Formula>
+						<Value><![CDATA[4000000]]></Value>
+						<Color/>
+					</Properties>
+				</Variable><Variable Class="AuxVariable">
+					<Id><![CDATA[1800000000002]]></Id>
+					<Name><![CDATA[LiquidityHorizon]]></Name>
+					<Unit/>
+					<X><![CDATA[310]]></X><Y><![CDATA[930]]></Y>
+					<Label><X>-30</X><Y>15</Y></Label>
+					<PublicFlag>true</PublicFlag>
+					<PresentationFlag>true</PresentationFlag>
+					<ShowLabel>true</ShowLabel>
+					<Properties External="false" Constant="true" Array="false">
+						<Formula><![CDATA[0]]></Formula>
+						<Value><![CDATA[1]]></Value>
+						<Color/>
+					</Properties>
+				</Variable><Variable Class="AuxVariable">
+					<Id><![CDATA[1800000000003]]></Id>
+					<Name><![CDATA[InitialQuality]]></Name>
+					<Unit/>
+					<X><![CDATA[520]]></X><Y><![CDATA[930]]></Y>
+					<Label><X>-30</X><Y>15</Y></Label>
+					<PublicFlag>true</PublicFlag>
+					<PresentationFlag>true</PresentationFlag>
+					<ShowLabel>true</ShowLabel>
+					<Properties External="false" Constant="true" Array="false">
+						<Formula><![CDATA[0]]></Formula>
+						<Value><![CDATA[0.5]]></Value>
+						<Color/>
+					</Properties>
+				</Variable><Variable Class="AuxVariable">
+					<Id><![CDATA[1800000000004]]></Id>
+					<Name><![CDATA[QualityInvestmentScale]]></Name>
+					<Unit/>
+					<X><![CDATA[730]]></X><Y><![CDATA[930]]></Y>
+					<Label><X>-30</X><Y>15</Y></Label>
+					<PublicFlag>true</PublicFlag>
+					<PresentationFlag>true</PresentationFlag>
+					<ShowLabel>true</ShowLabel>
+					<Properties External="false" Constant="true" Array="false">
+						<Formula><![CDATA[0]]></Formula>
+						<Value><![CDATA[100000]]></Value>
+						<Color/>
+					</Properties>
+				</Variable><Variable Class="AuxVariable">
+					<Id><![CDATA[1800000000005]]></Id>
+					<Name><![CDATA[QualityDevelopmentTime]]></Name>
+					<Unit/>
+					<X><![CDATA[940]]></X><Y><![CDATA[930]]></Y>
+					<Label><X>-30</X><Y>15</Y></Label>
+					<PublicFlag>true</PublicFlag>
+					<PresentationFlag>true</PresentationFlag>
+					<ShowLabel>true</ShowLabel>
+					<Properties External="false" Constant="true" Array="false">
+						<Formula><![CDATA[0]]></Formula>
+						<Value><![CDATA[3]]></Value>
+						<Color/>
+					</Properties>
+				</Variable><Variable Class="AuxVariable">
+					<Id><![CDATA[1800000000006]]></Id>
+					<Name><![CDATA[QualityLifetime]]></Name>
+					<Unit/>
+					<X><![CDATA[1150]]></X><Y><![CDATA[930]]></Y>
+					<Label><X>-30</X><Y>15</Y></Label>
+					<PublicFlag>true</PublicFlag>
+					<PresentationFlag>true</PresentationFlag>
+					<ShowLabel>true</ShowLabel>
+					<Properties External="false" Constant="true" Array="false">
+						<Formula><![CDATA[0]]></Formula>
+						<Value><![CDATA[36]]></Value>
+						<Color/>
+					</Properties>
+				</Variable><Variable Class="AuxVariable">
+					<Id><![CDATA[1800000000007]]></Id>
+					<Name><![CDATA[ReturnDelay]]></Name>
+					<Unit/>
+					<X><![CDATA[100]]></X><Y><![CDATA[1030]]></Y>
+					<Label><X>-30</X><Y>15</Y></Label>
+					<PublicFlag>true</PublicFlag>
+					<PresentationFlag>true</PresentationFlag>
+					<ShowLabel>true</ShowLabel>
+					<Properties External="false" Constant="true" Array="false">
+						<Formula><![CDATA[0]]></Formula>
+						<Value><![CDATA[6]]></Value>
+						<Color/>
+					</Properties>
+				</Variable><Variable Class="AuxVariable">
+					<Id><![CDATA[1800000000008]]></Id>
+					<Name><![CDATA[ReturnFraction]]></Name>
+					<Unit/>
+					<X><![CDATA[310]]></X><Y><![CDATA[1030]]></Y>
+					<Label><X>-30</X><Y>15</Y></Label>
+					<PublicFlag>true</PublicFlag>
+					<PresentationFlag>true</PresentationFlag>
+					<ShowLabel>true</ShowLabel>
+					<Properties External="false" Constant="true" Array="false">
+						<Formula><![CDATA[0]]></Formula>
+						<Value><![CDATA[0.7]]></Value>
+						<Color/>
+					</Properties>
+				</Variable><Variable Class="AuxVariable">
+					<Id><![CDATA[1800000000009]]></Id>
+					<Name><![CDATA[PermanentExitDelay]]></Name>
+					<Unit/>
+					<X><![CDATA[520]]></X><Y><![CDATA[1030]]></Y>
+					<Label><X>-30</X><Y>15</Y></Label>
+					<PublicFlag>true</PublicFlag>
+					<PresentationFlag>true</PresentationFlag>
+					<ShowLabel>true</ShowLabel>
+					<Properties External="false" Constant="true" Array="false">
+						<Formula><![CDATA[0]]></Formula>
+						<Value><![CDATA[12]]></Value>
+						<Color/>
+					</Properties>
+				</Variable><Variable Class="AuxVariable">
+					<Id><![CDATA[1800000000010]]></Id>
+					<Name><![CDATA[ValidatedPrice]]></Name>
+					<Unit/>
+					<X><![CDATA[730]]></X><Y><![CDATA[1030]]></Y>
+					<Label><X>-30</X><Y>15</Y></Label>
+					<PublicFlag>true</PublicFlag>
+					<PresentationFlag>true</PresentationFlag>
+					<ShowLabel>true</ShowLabel>
+					<Properties External="false" Constant="false" Array="false">
+						<Formula><![CDATA[((java.util.function.DoubleSupplier) () -> { if (!Double.isFinite(Price) || Price <= 0) throw new IllegalArgumentException("Price must be finite and greater than zero"); return Price; }).getAsDouble()]]></Formula>
+						<Value><![CDATA[0]]></Value>
+						<Color/>
+					</Properties>
+				</Variable><Variable Class="AuxVariable">
+					<Id><![CDATA[1800000000011]]></Id>
+					<Name><![CDATA[AvailableFunds]]></Name>
+					<Unit/>
+					<X><![CDATA[940]]></X><Y><![CDATA[1030]]></Y>
+					<Label><X>-30</X><Y>15</Y></Label>
+					<PublicFlag>true</PublicFlag>
+					<PresentationFlag>true</PresentationFlag>
+					<ShowLabel>true</ShowLabel>
+					<Properties External="false" Constant="false" Array="false">
+						<Formula><![CDATA[IncomeFlow + Math.max(0, CashBalance) / LiquidityHorizon]]></Formula>
+						<Value><![CDATA[0]]></Value>
+						<Color/>
+					</Properties>
+				</Variable><Variable Class="AuxVariable">
+					<Id><![CDATA[1800000000012]]></Id>
+					<Name><![CDATA[OperatingObligations]]></Name>
+					<Unit/>
+					<X><![CDATA[1150]]></X><Y><![CDATA[1030]]></Y>
+					<Label><X>-30</X><Y>15</Y></Label>
+					<PublicFlag>true</PublicFlag>
+					<PresentationFlag>true</PresentationFlag>
+					<ShowLabel>true</ShowLabel>
+					<Properties External="false" Constant="false" Array="false">
+						<Formula><![CDATA[FixedCosts + OpCosts]]></Formula>
+						<Value><![CDATA[0]]></Value>
+						<Color/>
+					</Properties>
+				</Variable><Variable Class="AuxVariable">
+					<Id><![CDATA[1800000000013]]></Id>
+					<Name><![CDATA[PaidOperatingCosts]]></Name>
+					<Unit/>
+					<X><![CDATA[100]]></X><Y><![CDATA[1130]]></Y>
+					<Label><X>-30</X><Y>15</Y></Label>
+					<PublicFlag>true</PublicFlag>
+					<PresentationFlag>true</PresentationFlag>
+					<ShowLabel>true</ShowLabel>
+					<Properties External="false" Constant="false" Array="false">
+						<Formula><![CDATA[Math.min(OperatingObligations, AvailableFunds)]]></Formula>
+						<Value><![CDATA[0]]></Value>
+						<Color/>
+					</Properties>
+				</Variable><Variable Class="AuxVariable">
+					<Id><![CDATA[1800000000014]]></Id>
+					<Name><![CDATA[UnpaidOperatingCosts]]></Name>
+					<Unit/>
+					<X><![CDATA[310]]></X><Y><![CDATA[1130]]></Y>
+					<Label><X>-30</X><Y>15</Y></Label>
+					<PublicFlag>true</PublicFlag>
+					<PresentationFlag>true</PresentationFlag>
+					<ShowLabel>true</ShowLabel>
+					<Properties External="false" Constant="false" Array="false">
+						<Formula><![CDATA[OperatingObligations - PaidOperatingCosts]]></Formula>
+						<Value><![CDATA[0]]></Value>
+						<Color/>
+					</Properties>
+				</Variable><Variable Class="StockVariable">
+					<Id><![CDATA[1800000000015]]></Id>
+					<Name><![CDATA[UnpaidObligations]]></Name>
+					<Unit/>
+					<X><![CDATA[1000]]></X><Y><![CDATA[880]]></Y>
+					<Label><X>-38</X><Y>-23</Y></Label>
+					<PublicFlag>true</PublicFlag>
+					<PresentationFlag>true</PresentationFlag>
+					<ShowLabel>true</ShowLabel>
+					<Properties Array="false">
+					<EquationStyle>classic</EquationStyle>
+					<Width>110</Width>
+					<Height>50</Height>
+						<Expression><![CDATA[UnpaidAccrual - DebtRepayment]]></Expression>
+						<InitialValue><![CDATA[0]]></InitialValue>
+						<Color>-4144960</Color>
+					</Properties>
+				</Variable><Variable Class="Flow">
+					<Id><![CDATA[1800000000016]]></Id>
+					<Name><![CDATA[UnpaidAccrual]]></Name>
+					<Unit/>
+					<X><![CDATA[1000]]></X><Y><![CDATA[880]]></Y>
+					<Label><X>-35</X><Y>18</Y></Label>
+					<PublicFlag>true</PublicFlag>
+					<PresentationFlag>true</PresentationFlag>
+					<ShowLabel>true</ShowLabel>
+					<Properties External="false" Constant="false" Array="false" TargetId="1800000000015">
+						<Formula><![CDATA[UnpaidOperatingCosts]]></Formula>
+						<Value><![CDATA[0]]></Value>
+						<Color/>
+						<ValveIndex>1</ValveIndex>
+						<Points>
+							<Point><X><![CDATA[0]]></X><Y><![CDATA[0]]></Y></Point>
+							<Point><X><![CDATA[0]]></X><Y><![CDATA[0]]></Y></Point>
+							<Point><X><![CDATA[0]]></X><Y><![CDATA[0]]></Y></Point>
+						</Points>
+					</Properties>
+				</Variable><Variable Class="Flow">
+					<Id><![CDATA[1800000000017]]></Id>
+					<Name><![CDATA[DebtRepayment]]></Name>
+					<Unit/>
+					<X><![CDATA[1000]]></X><Y><![CDATA[880]]></Y>
+					<Label><X>-35</X><Y>18</Y></Label>
+					<PublicFlag>true</PublicFlag>
+					<PresentationFlag>true</PresentationFlag>
+					<ShowLabel>true</ShowLabel>
+					<Properties External="false" Constant="false" Array="false" SourceId="1800000000015">
+						<Formula><![CDATA[Math.min(Math.max(0, UnpaidObligations) / LiquidityHorizon, Math.max(0, AvailableFunds - PaidOperatingCosts))]]></Formula>
+						<Value><![CDATA[0]]></Value>
+						<Color/>
+						<ValveIndex>1</ValveIndex>
+						<Points>
+							<Point><X><![CDATA[0]]></X><Y><![CDATA[0]]></Y></Point>
+							<Point><X><![CDATA[70]]></X><Y><![CDATA[0]]></Y></Point>
+							<Point><X><![CDATA[140]]></X><Y><![CDATA[0]]></Y></Point>
+						</Points>
+					</Properties>
+				</Variable><Variable Class="AuxVariable">
+					<Id><![CDATA[1800000000018]]></Id>
+					<Name><![CDATA[AccruedExpenses]]></Name>
+					<Unit/>
+					<X><![CDATA[1150]]></X><Y><![CDATA[1130]]></Y>
+					<Label><X>-30</X><Y>15</Y></Label>
+					<PublicFlag>true</PublicFlag>
+					<PresentationFlag>true</PresentationFlag>
+					<ShowLabel>true</ShowLabel>
+					<Properties External="false" Constant="false" Array="false">
+						<Formula><![CDATA[OperatingObligations + DevelopmentBudget]]></Formula>
+						<Value><![CDATA[0]]></Value>
+						<Color/>
+					</Properties>
+				</Variable><Variable Class="AuxVariable">
+					<Id><![CDATA[1800000000019]]></Id>
+					<Name><![CDATA[Profit]]></Name>
+					<Unit/>
+					<X><![CDATA[100]]></X><Y><![CDATA[1230]]></Y>
+					<Label><X>-30</X><Y>15</Y></Label>
+					<PublicFlag>true</PublicFlag>
+					<PresentationFlag>true</PresentationFlag>
+					<ShowLabel>true</ShowLabel>
+					<Properties External="false" Constant="false" Array="false">
+						<Formula><![CDATA[IncomeFlow - AccruedExpenses]]></Formula>
+						<Value><![CDATA[0]]></Value>
+						<Color/>
+					</Properties>
+				</Variable><Variable Class="Flow">
+					<Id><![CDATA[1800000000020]]></Id>
+					<Name><![CDATA[QualityImprovement]]></Name>
+					<Unit/>
+					<X><![CDATA[280]]></X><Y><![CDATA[480]]></Y>
+					<Label><X>-35</X><Y>18</Y></Label>
+					<PublicFlag>true</PublicFlag>
+					<PresentationFlag>true</PresentationFlag>
+					<ShowLabel>true</ShowLabel>
+					<Properties External="false" Constant="false" Array="false" TargetId="1760000000017">
+						<Formula><![CDATA[(1 - Quality) * QualBudget / (QualBudget + QualityInvestmentScale) / QualityDevelopmentTime]]></Formula>
+						<Value><![CDATA[0]]></Value>
+						<Color/>
+						<ValveIndex>1</ValveIndex>
+						<Points>
+							<Point><X><![CDATA[0]]></X><Y><![CDATA[0]]></Y></Point>
+							<Point><X><![CDATA[0]]></X><Y><![CDATA[0]]></Y></Point>
+							<Point><X><![CDATA[0]]></X><Y><![CDATA[0]]></Y></Point>
+						</Points>
+					</Properties>
+				</Variable><Variable Class="Flow">
+					<Id><![CDATA[1800000000021]]></Id>
+					<Name><![CDATA[QualityDecay]]></Name>
+					<Unit/>
+					<X><![CDATA[280]]></X><Y><![CDATA[480]]></Y>
+					<Label><X>-35</X><Y>18</Y></Label>
+					<PublicFlag>true</PublicFlag>
+					<PresentationFlag>true</PresentationFlag>
+					<ShowLabel>true</ShowLabel>
+					<Properties External="false" Constant="false" Array="false" SourceId="1760000000017">
+						<Formula><![CDATA[Quality / QualityLifetime]]></Formula>
+						<Value><![CDATA[0]]></Value>
+						<Color/>
+						<ValveIndex>1</ValveIndex>
+						<Points>
+							<Point><X><![CDATA[0]]></X><Y><![CDATA[0]]></Y></Point>
+							<Point><X><![CDATA[70]]></X><Y><![CDATA[0]]></Y></Point>
+							<Point><X><![CDATA[140]]></X><Y><![CDATA[0]]></Y></Point>
+						</Points>
+					</Properties>
+				</Variable><Variable Class="StockVariable">
+					<Id><![CDATA[1800000000022]]></Id>
+					<Name><![CDATA[FormerUsers]]></Name>
+					<Unit/>
+					<X><![CDATA[650]]></X><Y><![CDATA[380]]></Y>
+					<Label><X>-38</X><Y>-23</Y></Label>
+					<PublicFlag>true</PublicFlag>
+					<PresentationFlag>true</PresentationFlag>
+					<ShowLabel>true</ShowLabel>
+					<Properties Array="false">
+					<EquationStyle>classic</EquationStyle>
+					<Width>110</Width>
+					<Height>50</Height>
+						<Expression><![CDATA[Churn - ReturningUsers - PermanentExit]]></Expression>
+						<InitialValue><![CDATA[0]]></InitialValue>
+						<Color>-4144960</Color>
+					</Properties>
+				</Variable><Variable Class="StockVariable">
+					<Id><![CDATA[1800000000023]]></Id>
+					<Name><![CDATA[LostUsers]]></Name>
+					<Unit/>
+					<X><![CDATA[900]]></X><Y><![CDATA[380]]></Y>
+					<Label><X>-38</X><Y>-23</Y></Label>
+					<PublicFlag>true</PublicFlag>
+					<PresentationFlag>true</PresentationFlag>
+					<ShowLabel>true</ShowLabel>
+					<Properties Array="false">
+					<EquationStyle>classic</EquationStyle>
+					<Width>110</Width>
+					<Height>50</Height>
+						<Expression><![CDATA[PermanentExit]]></Expression>
+						<InitialValue><![CDATA[0]]></InitialValue>
+						<Color>-4144960</Color>
+					</Properties>
+				</Variable><Variable Class="Flow">
+					<Id><![CDATA[1800000000024]]></Id>
+					<Name><![CDATA[ReturningUsers]]></Name>
+					<Unit/>
+					<X><![CDATA[650]]></X><Y><![CDATA[380]]></Y>
+					<Label><X>-35</X><Y>18</Y></Label>
+					<PublicFlag>true</PublicFlag>
+					<PresentationFlag>true</PresentationFlag>
+					<ShowLabel>true</ShowLabel>
+					<Properties External="false" Constant="false" Array="false" SourceId="1800000000022" TargetId="1760000000021">
+						<Formula><![CDATA[FormerUsers * ReturnFraction / ReturnDelay]]></Formula>
+						<Value><![CDATA[0]]></Value>
+						<Color/>
+						<ValveIndex>1</ValveIndex>
+						<Points>
+							<Point><X><![CDATA[0]]></X><Y><![CDATA[0]]></Y></Point>
+							<Point><X><![CDATA[-250]]></X><Y><![CDATA[-115]]></Y></Point>
+							<Point><X><![CDATA[-500]]></X><Y><![CDATA[-230]]></Y></Point>
+						</Points>
+					</Properties>
+				</Variable><Variable Class="Flow">
+					<Id><![CDATA[1800000000025]]></Id>
+					<Name><![CDATA[PermanentExit]]></Name>
+					<Unit/>
+					<X><![CDATA[650]]></X><Y><![CDATA[380]]></Y>
+					<Label><X>-35</X><Y>18</Y></Label>
+					<PublicFlag>true</PublicFlag>
+					<PresentationFlag>true</PresentationFlag>
+					<ShowLabel>true</ShowLabel>
+					<Properties External="false" Constant="false" Array="false" SourceId="1800000000022" TargetId="1800000000023">
+						<Formula><![CDATA[FormerUsers * (1 - ReturnFraction) / PermanentExitDelay]]></Formula>
+						<Value><![CDATA[0]]></Value>
+						<Color/>
+						<ValveIndex>1</ValveIndex>
+						<Points>
+							<Point><X><![CDATA[0]]></X><Y><![CDATA[0]]></Y></Point>
+							<Point><X><![CDATA[125]]></X><Y><![CDATA[0]]></Y></Point>
+							<Point><X><![CDATA[250]]></X><Y><![CDATA[0]]></Y></Point>
+						</Points>
+					</Properties>
+				</Variable></Variables>
+			<Dependences><Link SourceId="1800000000011" TargetId="1760000000014" Polarity="null">
+					<Height>18.0</Height>
+					<PolarityType>NONE</PolarityType>
+					<PolarityCustomChar>x</PolarityCustomChar>
+					<PolarityPosition>0.95</PolarityPosition>
+					<Direction><X>800</X><Y>-160</Y></Direction>
+					<Id><![CDATA[1800000000026]]></Id>
+					<Name><![CDATA[AvailableFunds - DevelopmentBudget]]></Name>
+					<X>100</X><Y>310</Y>
+					<Label><X>10</X><Y>0</Y></Label>
+					<PublicFlag>false</PublicFlag>
+					<PresentationFlag>true</PresentationFlag>
+					<ShowLabel>false</ShowLabel>
+					<Color/>
+					<LineWidth>1</LineWidth>
+					<Delay>false</Delay>
+				</Link><Link SourceId="1760000000110" TargetId="1760000000014" Polarity="null">
+					<Height>18.0</Height>
+					<PolarityType>NONE</PolarityType>
+					<PolarityCustomChar>x</PolarityCustomChar>
+					<PolarityPosition>0.95</PolarityPosition>
+					<Direction><X>800</X><Y>-160</Y></Direction>
+					<Id><![CDATA[1800000000027]]></Id>
+					<Name><![CDATA[BaseDevBudget - DevelopmentBudget]]></Name>
+					<X>100</X><Y>310</Y>
+					<Label><X>10</X><Y>0</Y></Label>
+					<PublicFlag>false</PublicFlag>
+					<PresentationFlag>true</PresentationFlag>
+					<ShowLabel>false</ShowLabel>
+					<Color/>
+					<LineWidth>1</LineWidth>
+					<Delay>false</Delay>
+				</Link><Link SourceId="1800000000017" TargetId="1760000000014" Polarity="null">
+					<Height>18.0</Height>
+					<PolarityType>NONE</PolarityType>
+					<PolarityCustomChar>x</PolarityCustomChar>
+					<PolarityPosition>0.95</PolarityPosition>
+					<Direction><X>800</X><Y>-160</Y></Direction>
+					<Id><![CDATA[1800000000028]]></Id>
+					<Name><![CDATA[DebtRepayment - DevelopmentBudget]]></Name>
+					<X>100</X><Y>310</Y>
+					<Label><X>10</X><Y>0</Y></Label>
+					<PublicFlag>false</PublicFlag>
+					<PresentationFlag>true</PresentationFlag>
+					<ShowLabel>false</ShowLabel>
+					<Color/>
+					<LineWidth>1</LineWidth>
+					<Delay>false</Delay>
+				</Link><Link SourceId="1760000000026" TargetId="1760000000014" Polarity="null">
+					<Height>18.0</Height>
+					<PolarityType>NONE</PolarityType>
+					<PolarityCustomChar>x</PolarityCustomChar>
+					<PolarityPosition>0.95</PolarityPosition>
+					<Direction><X>800</X><Y>-160</Y></Direction>
+					<Id><![CDATA[1800000000029]]></Id>
+					<Name><![CDATA[IncomeFlow - DevelopmentBudget]]></Name>
+					<X>100</X><Y>310</Y>
+					<Label><X>10</X><Y>0</Y></Label>
+					<PublicFlag>false</PublicFlag>
+					<PresentationFlag>true</PresentationFlag>
+					<ShowLabel>false</ShowLabel>
+					<Color/>
+					<LineWidth>1</LineWidth>
+					<Delay>false</Delay>
+				</Link><Link SourceId="1760000000006" TargetId="1760000000014" Polarity="null">
+					<Height>18.0</Height>
+					<PolarityType>NONE</PolarityType>
+					<PolarityCustomChar>x</PolarityCustomChar>
+					<PolarityPosition>0.95</PolarityPosition>
+					<Direction><X>800</X><Y>-160</Y></Direction>
+					<Id><![CDATA[1800000000030]]></Id>
+					<Name><![CDATA[InvestmentShare - DevelopmentBudget]]></Name>
+					<X>100</X><Y>310</Y>
+					<Label><X>10</X><Y>0</Y></Label>
+					<PublicFlag>false</PublicFlag>
+					<PresentationFlag>true</PresentationFlag>
+					<ShowLabel>false</ShowLabel>
+					<Color/>
+					<LineWidth>1</LineWidth>
+					<Delay>false</Delay>
+				</Link><Link SourceId="1800000000013" TargetId="1760000000014" Polarity="null">
+					<Height>18.0</Height>
+					<PolarityType>NONE</PolarityType>
+					<PolarityCustomChar>x</PolarityCustomChar>
+					<PolarityPosition>0.95</PolarityPosition>
+					<Direction><X>800</X><Y>-160</Y></Direction>
+					<Id><![CDATA[1800000000031]]></Id>
+					<Name><![CDATA[PaidOperatingCosts - DevelopmentBudget]]></Name>
+					<X>100</X><Y>310</Y>
+					<Label><X>10</X><Y>0</Y></Label>
+					<PublicFlag>false</PublicFlag>
+					<PresentationFlag>true</PresentationFlag>
+					<ShowLabel>false</ShowLabel>
+					<Color/>
+					<LineWidth>1</LineWidth>
+					<Delay>false</Delay>
+				</Link><Link SourceId="1760000000007" TargetId="1760000000015" Polarity="null">
+					<Height>18.0</Height>
+					<PolarityType>NONE</PolarityType>
+					<PolarityCustomChar>x</PolarityCustomChar>
+					<PolarityPosition>0.95</PolarityPosition>
+					<Direction><X>800</X><Y>-160</Y></Direction>
+					<Id><![CDATA[1800000000032]]></Id>
+					<Name><![CDATA[AdShare - AdBudget]]></Name>
+					<X>100</X><Y>310</Y>
+					<Label><X>10</X><Y>0</Y></Label>
+					<PublicFlag>false</PublicFlag>
+					<PresentationFlag>true</PresentationFlag>
+					<ShowLabel>false</ShowLabel>
+					<Color/>
+					<LineWidth>1</LineWidth>
+					<Delay>false</Delay>
+				</Link><Link SourceId="1760000000014" TargetId="1760000000015" Polarity="null">
+					<Height>18.0</Height>
+					<PolarityType>NONE</PolarityType>
+					<PolarityCustomChar>x</PolarityCustomChar>
+					<PolarityPosition>0.95</PolarityPosition>
+					<Direction><X>800</X><Y>-160</Y></Direction>
+					<Id><![CDATA[1800000000033]]></Id>
+					<Name><![CDATA[DevelopmentBudget - AdBudget]]></Name>
+					<X>100</X><Y>310</Y>
+					<Label><X>10</X><Y>0</Y></Label>
+					<PublicFlag>false</PublicFlag>
+					<PresentationFlag>true</PresentationFlag>
+					<ShowLabel>false</ShowLabel>
+					<Color/>
+					<LineWidth>1</LineWidth>
+					<Delay>false</Delay>
+				</Link><Link SourceId="1760000000007" TargetId="1760000000016" Polarity="null">
+					<Height>18.0</Height>
+					<PolarityType>NONE</PolarityType>
+					<PolarityCustomChar>x</PolarityCustomChar>
+					<PolarityPosition>0.95</PolarityPosition>
+					<Direction><X>800</X><Y>-160</Y></Direction>
+					<Id><![CDATA[1800000000034]]></Id>
+					<Name><![CDATA[AdShare - QualBudget]]></Name>
+					<X>100</X><Y>310</Y>
+					<Label><X>10</X><Y>0</Y></Label>
+					<PublicFlag>false</PublicFlag>
+					<PresentationFlag>true</PresentationFlag>
+					<ShowLabel>false</ShowLabel>
+					<Color/>
+					<LineWidth>1</LineWidth>
+					<Delay>false</Delay>
+				</Link><Link SourceId="1760000000014" TargetId="1760000000016" Polarity="null">
+					<Height>18.0</Height>
+					<PolarityType>NONE</PolarityType>
+					<PolarityCustomChar>x</PolarityCustomChar>
+					<PolarityPosition>0.95</PolarityPosition>
+					<Direction><X>800</X><Y>-160</Y></Direction>
+					<Id><![CDATA[1800000000035]]></Id>
+					<Name><![CDATA[DevelopmentBudget - QualBudget]]></Name>
+					<X>100</X><Y>310</Y>
+					<Label><X>10</X><Y>0</Y></Label>
+					<PublicFlag>false</PublicFlag>
+					<PresentationFlag>true</PresentationFlag>
+					<ShowLabel>false</ShowLabel>
+					<Color/>
+					<LineWidth>1</LineWidth>
+					<Delay>false</Delay>
+				</Link><Link SourceId="1800000000003" TargetId="1760000000017" Polarity="null">
+					<Height>18.0</Height>
+					<PolarityType>NONE</PolarityType>
+					<PolarityCustomChar>x</PolarityCustomChar>
+					<PolarityPosition>0.95</PolarityPosition>
+					<Direction><X>800</X><Y>-160</Y></Direction>
+					<Id><![CDATA[1800000000036]]></Id>
+					<Name><![CDATA[InitialQuality - Quality]]></Name>
+					<X>100</X><Y>310</Y>
+					<Label><X>10</X><Y>0</Y></Label>
+					<PublicFlag>false</PublicFlag>
+					<PresentationFlag>true</PresentationFlag>
+					<ShowLabel>false</ShowLabel>
+					<Color/>
+					<LineWidth>1</LineWidth>
+					<Delay>false</Delay>
+				</Link><Link SourceId="1800000000021" TargetId="1760000000017" Polarity="null">
+					<Height>18.0</Height>
+					<PolarityType>NONE</PolarityType>
+					<PolarityCustomChar>x</PolarityCustomChar>
+					<PolarityPosition>0.95</PolarityPosition>
+					<Direction><X>800</X><Y>-160</Y></Direction>
+					<Id><![CDATA[1800000000037]]></Id>
+					<Name><![CDATA[QualityDecay - Quality]]></Name>
+					<X>100</X><Y>310</Y>
+					<Label><X>10</X><Y>0</Y></Label>
+					<PublicFlag>false</PublicFlag>
+					<PresentationFlag>true</PresentationFlag>
+					<ShowLabel>false</ShowLabel>
+					<Color/>
+					<LineWidth>1</LineWidth>
+					<Delay>false</Delay>
+				</Link><Link SourceId="1800000000020" TargetId="1760000000017" Polarity="null">
+					<Height>18.0</Height>
+					<PolarityType>NONE</PolarityType>
+					<PolarityCustomChar>x</PolarityCustomChar>
+					<PolarityPosition>0.95</PolarityPosition>
+					<Direction><X>800</X><Y>-160</Y></Direction>
+					<Id><![CDATA[1800000000038]]></Id>
+					<Name><![CDATA[QualityImprovement - Quality]]></Name>
+					<X>100</X><Y>310</Y>
+					<Label><X>10</X><Y>0</Y></Label>
+					<PublicFlag>false</PublicFlag>
+					<PresentationFlag>true</PresentationFlag>
+					<ShowLabel>false</ShowLabel>
+					<Color/>
+					<LineWidth>1</LineWidth>
+					<Delay>false</Delay>
+				</Link><Link SourceId="1760000000017" TargetId="1760000000018" Polarity="null">
+					<Height>18.0</Height>
+					<PolarityType>NONE</PolarityType>
+					<PolarityCustomChar>x</PolarityCustomChar>
+					<PolarityPosition>0.95</PolarityPosition>
+					<Direction><X>800</X><Y>-160</Y></Direction>
+					<Id><![CDATA[1800000000039]]></Id>
+					<Name><![CDATA[Quality - Attractiveness]]></Name>
+					<X>100</X><Y>310</Y>
+					<Label><X>10</X><Y>0</Y></Label>
+					<PublicFlag>false</PublicFlag>
+					<PresentationFlag>true</PresentationFlag>
+					<ShowLabel>false</ShowLabel>
+					<Color/>
+					<LineWidth>1</LineWidth>
+					<Delay>false</Delay>
+				</Link><Link SourceId="1760000000004" TargetId="1760000000018" Polarity="null">
+					<Height>18.0</Height>
+					<PolarityType>NONE</PolarityType>
+					<PolarityCustomChar>x</PolarityCustomChar>
+					<PolarityPosition>0.95</PolarityPosition>
+					<Direction><X>800</X><Y>-160</Y></Direction>
+					<Id><![CDATA[1800000000040]]></Id>
+					<Name><![CDATA[RefPrice - Attractiveness]]></Name>
+					<X>100</X><Y>310</Y>
+					<Label><X>10</X><Y>0</Y></Label>
+					<PublicFlag>false</PublicFlag>
+					<PresentationFlag>true</PresentationFlag>
+					<ShowLabel>false</ShowLabel>
+					<Color/>
+					<LineWidth>1</LineWidth>
+					<Delay>false</Delay>
+				</Link><Link SourceId="1800000000010" TargetId="1760000000018" Polarity="null">
+					<Height>18.0</Height>
+					<PolarityType>NONE</PolarityType>
+					<PolarityCustomChar>x</PolarityCustomChar>
+					<PolarityPosition>0.95</PolarityPosition>
+					<Direction><X>800</X><Y>-160</Y></Direction>
+					<Id><![CDATA[1800000000041]]></Id>
+					<Name><![CDATA[ValidatedPrice - Attractiveness]]></Name>
+					<X>100</X><Y>310</Y>
+					<Label><X>10</X><Y>0</Y></Label>
+					<PublicFlag>false</PublicFlag>
+					<PresentationFlag>true</PresentationFlag>
+					<ShowLabel>false</ShowLabel>
+					<Color/>
+					<LineWidth>1</LineWidth>
+					<Delay>false</Delay>
+				</Link><Link SourceId="1760000000011" TargetId="1760000000019" Polarity="null">
+					<Height>18.0</Height>
+					<PolarityType>NONE</PolarityType>
+					<PolarityCustomChar>x</PolarityCustomChar>
+					<PolarityPosition>0.95</PolarityPosition>
+					<Direction><X>800</X><Y>-160</Y></Direction>
+					<Id><![CDATA[1800000000042]]></Id>
+					<Name><![CDATA[CostPerUser - OpCosts]]></Name>
+					<X>100</X><Y>310</Y>
+					<Label><X>10</X><Y>0</Y></Label>
+					<PublicFlag>false</PublicFlag>
+					<PresentationFlag>true</PresentationFlag>
+					<ShowLabel>false</ShowLabel>
+					<Color/>
+					<LineWidth>1</LineWidth>
+					<Delay>false</Delay>
+				</Link><Link SourceId="1760000000022" TargetId="1760000000019" Polarity="null">
+					<Height>18.0</Height>
+					<PolarityType>NONE</PolarityType>
+					<PolarityCustomChar>x</PolarityCustomChar>
+					<PolarityPosition>0.95</PolarityPosition>
+					<Direction><X>800</X><Y>-160</Y></Direction>
+					<Id><![CDATA[1800000000043]]></Id>
+					<Name><![CDATA[Subscribers - OpCosts]]></Name>
+					<X>100</X><Y>310</Y>
+					<Label><X>10</X><Y>0</Y></Label>
+					<PublicFlag>false</PublicFlag>
+					<PresentationFlag>true</PresentationFlag>
+					<ShowLabel>false</ShowLabel>
+					<Color/>
+					<LineWidth>1</LineWidth>
+					<Delay>false</Delay>
+				</Link><Link SourceId="1760000000005" TargetId="1760000000021" Polarity="null">
+					<Height>18.0</Height>
+					<PolarityType>NONE</PolarityType>
+					<PolarityCustomChar>x</PolarityCustomChar>
+					<PolarityPosition>0.95</PolarityPosition>
+					<Direction><X>800</X><Y>-160</Y></Direction>
+					<Id><![CDATA[1800000000044]]></Id>
+					<Name><![CDATA[MarketSize - Potential]]></Name>
+					<X>100</X><Y>310</Y>
+					<Label><X>10</X><Y>0</Y></Label>
+					<PublicFlag>false</PublicFlag>
+					<PresentationFlag>true</PresentationFlag>
+					<ShowLabel>false</ShowLabel>
+					<Color/>
+					<LineWidth>1</LineWidth>
+					<Delay>false</Delay>
+				</Link><Link SourceId="1760000000024" TargetId="1760000000021" Polarity="null">
+					<Height>18.0</Height>
+					<PolarityType>NONE</PolarityType>
+					<PolarityCustomChar>x</PolarityCustomChar>
+					<PolarityPosition>0.95</PolarityPosition>
+					<Direction><X>800</X><Y>-160</Y></Direction>
+					<Id><![CDATA[1800000000045]]></Id>
+					<Name><![CDATA[NewUsers - Potential]]></Name>
+					<X>100</X><Y>310</Y>
+					<Label><X>10</X><Y>0</Y></Label>
+					<PublicFlag>false</PublicFlag>
+					<PresentationFlag>true</PresentationFlag>
+					<ShowLabel>false</ShowLabel>
+					<Color/>
+					<LineWidth>1</LineWidth>
+					<Delay>false</Delay>
+				</Link><Link SourceId="1800000000024" TargetId="1760000000021" Polarity="null">
+					<Height>18.0</Height>
+					<PolarityType>NONE</PolarityType>
+					<PolarityCustomChar>x</PolarityCustomChar>
+					<PolarityPosition>0.95</PolarityPosition>
+					<Direction><X>800</X><Y>-160</Y></Direction>
+					<Id><![CDATA[1800000000046]]></Id>
+					<Name><![CDATA[ReturningUsers - Potential]]></Name>
+					<X>100</X><Y>310</Y>
+					<Label><X>10</X><Y>0</Y></Label>
+					<PublicFlag>false</PublicFlag>
+					<PresentationFlag>true</PresentationFlag>
+					<ShowLabel>false</ShowLabel>
+					<Color/>
+					<LineWidth>1</LineWidth>
+					<Delay>false</Delay>
+				</Link><Link SourceId="1760000000025" TargetId="1760000000022" Polarity="null">
+					<Height>18.0</Height>
+					<PolarityType>NONE</PolarityType>
+					<PolarityCustomChar>x</PolarityCustomChar>
+					<PolarityPosition>0.95</PolarityPosition>
+					<Direction><X>800</X><Y>-160</Y></Direction>
+					<Id><![CDATA[1800000000047]]></Id>
+					<Name><![CDATA[Churn - Subscribers]]></Name>
+					<X>100</X><Y>310</Y>
+					<Label><X>10</X><Y>0</Y></Label>
+					<PublicFlag>false</PublicFlag>
+					<PresentationFlag>true</PresentationFlag>
+					<ShowLabel>false</ShowLabel>
+					<Color/>
+					<LineWidth>1</LineWidth>
+					<Delay>false</Delay>
+				</Link><Link SourceId="1760000000024" TargetId="1760000000022" Polarity="null">
+					<Height>18.0</Height>
+					<PolarityType>NONE</PolarityType>
+					<PolarityCustomChar>x</PolarityCustomChar>
+					<PolarityPosition>0.95</PolarityPosition>
+					<Direction><X>800</X><Y>-160</Y></Direction>
+					<Id><![CDATA[1800000000048]]></Id>
+					<Name><![CDATA[NewUsers - Subscribers]]></Name>
+					<X>100</X><Y>310</Y>
+					<Label><X>10</X><Y>0</Y></Label>
+					<PublicFlag>false</PublicFlag>
+					<PresentationFlag>true</PresentationFlag>
+					<ShowLabel>false</ShowLabel>
+					<Color/>
+					<LineWidth>1</LineWidth>
+					<Delay>false</Delay>
+				</Link><Link SourceId="1760000000101" TargetId="1760000000023" Polarity="null">
+					<Height>18.0</Height>
+					<PolarityType>NONE</PolarityType>
+					<PolarityCustomChar>x</PolarityCustomChar>
+					<PolarityPosition>0.95</PolarityPosition>
+					<Direction><X>800</X><Y>-160</Y></Direction>
+					<Id><![CDATA[1800000000049]]></Id>
+					<Name><![CDATA[ExpensesFlow - CashBalance]]></Name>
+					<X>100</X><Y>310</Y>
+					<Label><X>10</X><Y>0</Y></Label>
+					<PublicFlag>false</PublicFlag>
+					<PresentationFlag>true</PresentationFlag>
+					<ShowLabel>false</ShowLabel>
+					<Color/>
+					<LineWidth>1</LineWidth>
+					<Delay>false</Delay>
+				</Link><Link SourceId="1760000000026" TargetId="1760000000023" Polarity="null">
+					<Height>18.0</Height>
+					<PolarityType>NONE</PolarityType>
+					<PolarityCustomChar>x</PolarityCustomChar>
+					<PolarityPosition>0.95</PolarityPosition>
+					<Direction><X>800</X><Y>-160</Y></Direction>
+					<Id><![CDATA[1800000000050]]></Id>
+					<Name><![CDATA[IncomeFlow - CashBalance]]></Name>
+					<X>100</X><Y>310</Y>
+					<Label><X>10</X><Y>0</Y></Label>
+					<PublicFlag>false</PublicFlag>
+					<PresentationFlag>true</PresentationFlag>
+					<ShowLabel>false</ShowLabel>
+					<Color/>
+					<LineWidth>1</LineWidth>
+					<Delay>false</Delay>
+				</Link><Link SourceId="1800000000001" TargetId="1760000000023" Polarity="null">
+					<Height>18.0</Height>
+					<PolarityType>NONE</PolarityType>
+					<PolarityCustomChar>x</PolarityCustomChar>
+					<PolarityPosition>0.95</PolarityPosition>
+					<Direction><X>800</X><Y>-160</Y></Direction>
+					<Id><![CDATA[1800000000051]]></Id>
+					<Name><![CDATA[InitialCapital - CashBalance]]></Name>
+					<X>100</X><Y>310</Y>
+					<Label><X>10</X><Y>0</Y></Label>
+					<PublicFlag>false</PublicFlag>
+					<PresentationFlag>true</PresentationFlag>
+					<ShowLabel>false</ShowLabel>
+					<Color/>
+					<LineWidth>1</LineWidth>
+					<Delay>false</Delay>
+				</Link><Link SourceId="1760000000015" TargetId="1760000000024" Polarity="null">
+					<Height>18.0</Height>
+					<PolarityType>NONE</PolarityType>
+					<PolarityCustomChar>x</PolarityCustomChar>
+					<PolarityPosition>0.95</PolarityPosition>
+					<Direction><X>800</X><Y>-160</Y></Direction>
+					<Id><![CDATA[1800000000052]]></Id>
+					<Name><![CDATA[AdBudget - NewUsers]]></Name>
+					<X>100</X><Y>310</Y>
+					<Label><X>10</X><Y>0</Y></Label>
+					<PublicFlag>false</PublicFlag>
+					<PresentationFlag>true</PresentationFlag>
+					<ShowLabel>false</ShowLabel>
+					<Color/>
+					<LineWidth>1</LineWidth>
+					<Delay>false</Delay>
+				</Link><Link SourceId="1760000000009" TargetId="1760000000024" Polarity="null">
+					<Height>18.0</Height>
+					<PolarityType>NONE</PolarityType>
+					<PolarityCustomChar>x</PolarityCustomChar>
+					<PolarityPosition>0.95</PolarityPosition>
+					<Direction><X>800</X><Y>-160</Y></Direction>
+					<Id><![CDATA[1800000000053]]></Id>
+					<Name><![CDATA[AdEffectiveness - NewUsers]]></Name>
+					<X>100</X><Y>310</Y>
+					<Label><X>10</X><Y>0</Y></Label>
+					<PublicFlag>false</PublicFlag>
+					<PresentationFlag>true</PresentationFlag>
+					<ShowLabel>false</ShowLabel>
+					<Color/>
+					<LineWidth>1</LineWidth>
+					<Delay>false</Delay>
+				</Link><Link SourceId="1760000000018" TargetId="1760000000024" Polarity="null">
+					<Height>18.0</Height>
+					<PolarityType>NONE</PolarityType>
+					<PolarityCustomChar>x</PolarityCustomChar>
+					<PolarityPosition>0.95</PolarityPosition>
+					<Direction><X>800</X><Y>-160</Y></Direction>
+					<Id><![CDATA[1800000000054]]></Id>
+					<Name><![CDATA[Attractiveness - NewUsers]]></Name>
+					<X>100</X><Y>310</Y>
+					<Label><X>10</X><Y>0</Y></Label>
+					<PublicFlag>false</PublicFlag>
+					<PresentationFlag>true</PresentationFlag>
+					<ShowLabel>false</ShowLabel>
+					<Color/>
+					<LineWidth>1</LineWidth>
+					<Delay>false</Delay>
+				</Link><Link SourceId="1760000000005" TargetId="1760000000024" Polarity="null">
+					<Height>18.0</Height>
+					<PolarityType>NONE</PolarityType>
+					<PolarityCustomChar>x</PolarityCustomChar>
+					<PolarityPosition>0.95</PolarityPosition>
+					<Direction><X>800</X><Y>-160</Y></Direction>
+					<Id><![CDATA[1800000000055]]></Id>
+					<Name><![CDATA[MarketSize - NewUsers]]></Name>
+					<X>100</X><Y>310</Y>
+					<Label><X>10</X><Y>0</Y></Label>
+					<PublicFlag>false</PublicFlag>
+					<PresentationFlag>true</PresentationFlag>
+					<ShowLabel>false</ShowLabel>
+					<Color/>
+					<LineWidth>1</LineWidth>
+					<Delay>false</Delay>
+				</Link><Link SourceId="1760000000021" TargetId="1760000000024" Polarity="null">
+					<Height>18.0</Height>
+					<PolarityType>NONE</PolarityType>
+					<PolarityCustomChar>x</PolarityCustomChar>
+					<PolarityPosition>0.95</PolarityPosition>
+					<Direction><X>800</X><Y>-160</Y></Direction>
+					<Id><![CDATA[1800000000056]]></Id>
+					<Name><![CDATA[Potential - NewUsers]]></Name>
+					<X>100</X><Y>310</Y>
+					<Label><X>10</X><Y>0</Y></Label>
+					<PublicFlag>false</PublicFlag>
+					<PresentationFlag>true</PresentationFlag>
+					<ShowLabel>false</ShowLabel>
+					<Color/>
+					<LineWidth>1</LineWidth>
+					<Delay>false</Delay>
+				</Link><Link SourceId="1760000000022" TargetId="1760000000024" Polarity="null">
+					<Height>18.0</Height>
+					<PolarityType>NONE</PolarityType>
+					<PolarityCustomChar>x</PolarityCustomChar>
+					<PolarityPosition>0.95</PolarityPosition>
+					<Direction><X>800</X><Y>-160</Y></Direction>
+					<Id><![CDATA[1800000000057]]></Id>
+					<Name><![CDATA[Subscribers - NewUsers]]></Name>
+					<X>100</X><Y>310</Y>
+					<Label><X>10</X><Y>0</Y></Label>
+					<PublicFlag>false</PublicFlag>
+					<PresentationFlag>true</PresentationFlag>
+					<ShowLabel>false</ShowLabel>
+					<Color/>
+					<LineWidth>1</LineWidth>
+					<Delay>false</Delay>
+				</Link><Link SourceId="1760000000008" TargetId="1760000000024" Polarity="null">
+					<Height>18.0</Height>
+					<PolarityType>NONE</PolarityType>
+					<PolarityCustomChar>x</PolarityCustomChar>
+					<PolarityPosition>0.95</PolarityPosition>
+					<Direction><X>800</X><Y>-160</Y></Direction>
+					<Id><![CDATA[1800000000058]]></Id>
+					<Name><![CDATA[WOM_Rate - NewUsers]]></Name>
+					<X>100</X><Y>310</Y>
+					<Label><X>10</X><Y>0</Y></Label>
+					<PublicFlag>false</PublicFlag>
+					<PresentationFlag>true</PresentationFlag>
+					<ShowLabel>false</ShowLabel>
+					<Color/>
+					<LineWidth>1</LineWidth>
+					<Delay>false</Delay>
+				</Link><Link SourceId="1760000000010" TargetId="1760000000025" Polarity="null">
+					<Height>18.0</Height>
+					<PolarityType>NONE</PolarityType>
+					<PolarityCustomChar>x</PolarityCustomChar>
+					<PolarityPosition>0.95</PolarityPosition>
+					<Direction><X>800</X><Y>-160</Y></Direction>
+					<Id><![CDATA[1800000000059]]></Id>
+					<Name><![CDATA[BaseChurn - Churn]]></Name>
+					<X>100</X><Y>310</Y>
+					<Label><X>10</X><Y>0</Y></Label>
+					<PublicFlag>false</PublicFlag>
+					<PresentationFlag>true</PresentationFlag>
+					<ShowLabel>false</ShowLabel>
+					<Color/>
+					<LineWidth>1</LineWidth>
+					<Delay>false</Delay>
+				</Link><Link SourceId="1760000000017" TargetId="1760000000025" Polarity="null">
+					<Height>18.0</Height>
+					<PolarityType>NONE</PolarityType>
+					<PolarityCustomChar>x</PolarityCustomChar>
+					<PolarityPosition>0.95</PolarityPosition>
+					<Direction><X>800</X><Y>-160</Y></Direction>
+					<Id><![CDATA[1800000000060]]></Id>
+					<Name><![CDATA[Quality - Churn]]></Name>
+					<X>100</X><Y>310</Y>
+					<Label><X>10</X><Y>0</Y></Label>
+					<PublicFlag>false</PublicFlag>
+					<PresentationFlag>true</PresentationFlag>
+					<ShowLabel>false</ShowLabel>
+					<Color/>
+					<LineWidth>1</LineWidth>
+					<Delay>false</Delay>
+				</Link><Link SourceId="1760000000004" TargetId="1760000000025" Polarity="null">
+					<Height>18.0</Height>
+					<PolarityType>NONE</PolarityType>
+					<PolarityCustomChar>x</PolarityCustomChar>
+					<PolarityPosition>0.95</PolarityPosition>
+					<Direction><X>800</X><Y>-160</Y></Direction>
+					<Id><![CDATA[1800000000061]]></Id>
+					<Name><![CDATA[RefPrice - Churn]]></Name>
+					<X>100</X><Y>310</Y>
+					<Label><X>10</X><Y>0</Y></Label>
+					<PublicFlag>false</PublicFlag>
+					<PresentationFlag>true</PresentationFlag>
+					<ShowLabel>false</ShowLabel>
+					<Color/>
+					<LineWidth>1</LineWidth>
+					<Delay>false</Delay>
+				</Link><Link SourceId="1760000000022" TargetId="1760000000025" Polarity="null">
+					<Height>18.0</Height>
+					<PolarityType>NONE</PolarityType>
+					<PolarityCustomChar>x</PolarityCustomChar>
+					<PolarityPosition>0.95</PolarityPosition>
+					<Direction><X>800</X><Y>-160</Y></Direction>
+					<Id><![CDATA[1800000000062]]></Id>
+					<Name><![CDATA[Subscribers - Churn]]></Name>
+					<X>100</X><Y>310</Y>
+					<Label><X>10</X><Y>0</Y></Label>
+					<PublicFlag>false</PublicFlag>
+					<PresentationFlag>true</PresentationFlag>
+					<ShowLabel>false</ShowLabel>
+					<Color/>
+					<LineWidth>1</LineWidth>
+					<Delay>false</Delay>
+				</Link><Link SourceId="1800000000010" TargetId="1760000000025" Polarity="null">
+					<Height>18.0</Height>
+					<PolarityType>NONE</PolarityType>
+					<PolarityCustomChar>x</PolarityCustomChar>
+					<PolarityPosition>0.95</PolarityPosition>
+					<Direction><X>800</X><Y>-160</Y></Direction>
+					<Id><![CDATA[1800000000063]]></Id>
+					<Name><![CDATA[ValidatedPrice - Churn]]></Name>
+					<X>100</X><Y>310</Y>
+					<Label><X>10</X><Y>0</Y></Label>
+					<PublicFlag>false</PublicFlag>
+					<PresentationFlag>true</PresentationFlag>
+					<ShowLabel>false</ShowLabel>
+					<Color/>
+					<LineWidth>1</LineWidth>
+					<Delay>false</Delay>
+				</Link><Link SourceId="1760000000022" TargetId="1760000000026" Polarity="null">
+					<Height>18.0</Height>
+					<PolarityType>NONE</PolarityType>
+					<PolarityCustomChar>x</PolarityCustomChar>
+					<PolarityPosition>0.95</PolarityPosition>
+					<Direction><X>800</X><Y>-160</Y></Direction>
+					<Id><![CDATA[1800000000064]]></Id>
+					<Name><![CDATA[Subscribers - IncomeFlow]]></Name>
+					<X>100</X><Y>310</Y>
+					<Label><X>10</X><Y>0</Y></Label>
+					<PublicFlag>false</PublicFlag>
+					<PresentationFlag>true</PresentationFlag>
+					<ShowLabel>false</ShowLabel>
+					<Color/>
+					<LineWidth>1</LineWidth>
+					<Delay>false</Delay>
+				</Link><Link SourceId="1800000000010" TargetId="1760000000026" Polarity="null">
+					<Height>18.0</Height>
+					<PolarityType>NONE</PolarityType>
+					<PolarityCustomChar>x</PolarityCustomChar>
+					<PolarityPosition>0.95</PolarityPosition>
+					<Direction><X>800</X><Y>-160</Y></Direction>
+					<Id><![CDATA[1800000000065]]></Id>
+					<Name><![CDATA[ValidatedPrice - IncomeFlow]]></Name>
+					<X>100</X><Y>310</Y>
+					<Label><X>10</X><Y>0</Y></Label>
+					<PublicFlag>false</PublicFlag>
+					<PresentationFlag>true</PresentationFlag>
+					<ShowLabel>false</ShowLabel>
+					<Color/>
+					<LineWidth>1</LineWidth>
+					<Delay>false</Delay>
+				</Link><Link SourceId="1800000000017" TargetId="1760000000101" Polarity="null">
+					<Height>18.0</Height>
+					<PolarityType>NONE</PolarityType>
+					<PolarityCustomChar>x</PolarityCustomChar>
+					<PolarityPosition>0.95</PolarityPosition>
+					<Direction><X>800</X><Y>-160</Y></Direction>
+					<Id><![CDATA[1800000000066]]></Id>
+					<Name><![CDATA[DebtRepayment - ExpensesFlow]]></Name>
+					<X>100</X><Y>310</Y>
+					<Label><X>10</X><Y>0</Y></Label>
+					<PublicFlag>false</PublicFlag>
+					<PresentationFlag>true</PresentationFlag>
+					<ShowLabel>false</ShowLabel>
+					<Color/>
+					<LineWidth>1</LineWidth>
+					<Delay>false</Delay>
+				</Link><Link SourceId="1760000000014" TargetId="1760000000101" Polarity="null">
+					<Height>18.0</Height>
+					<PolarityType>NONE</PolarityType>
+					<PolarityCustomChar>x</PolarityCustomChar>
+					<PolarityPosition>0.95</PolarityPosition>
+					<Direction><X>800</X><Y>-160</Y></Direction>
+					<Id><![CDATA[1800000000067]]></Id>
+					<Name><![CDATA[DevelopmentBudget - ExpensesFlow]]></Name>
+					<X>100</X><Y>310</Y>
+					<Label><X>10</X><Y>0</Y></Label>
+					<PublicFlag>false</PublicFlag>
+					<PresentationFlag>true</PresentationFlag>
+					<ShowLabel>false</ShowLabel>
+					<Color/>
+					<LineWidth>1</LineWidth>
+					<Delay>false</Delay>
+				</Link><Link SourceId="1800000000013" TargetId="1760000000101" Polarity="null">
+					<Height>18.0</Height>
+					<PolarityType>NONE</PolarityType>
+					<PolarityCustomChar>x</PolarityCustomChar>
+					<PolarityPosition>0.95</PolarityPosition>
+					<Direction><X>800</X><Y>-160</Y></Direction>
+					<Id><![CDATA[1800000000068]]></Id>
+					<Name><![CDATA[PaidOperatingCosts - ExpensesFlow]]></Name>
+					<X>100</X><Y>310</Y>
+					<Label><X>10</X><Y>0</Y></Label>
+					<PublicFlag>false</PublicFlag>
+					<PresentationFlag>true</PresentationFlag>
+					<ShowLabel>false</ShowLabel>
+					<Color/>
+					<LineWidth>1</LineWidth>
+					<Delay>false</Delay>
+				</Link><Link SourceId="1760000000003" TargetId="1800000000010" Polarity="null">
+					<Height>18.0</Height>
+					<PolarityType>NONE</PolarityType>
+					<PolarityCustomChar>x</PolarityCustomChar>
+					<PolarityPosition>0.95</PolarityPosition>
+					<Direction><X>800</X><Y>-160</Y></Direction>
+					<Id><![CDATA[1800000000069]]></Id>
+					<Name><![CDATA[Price - ValidatedPrice]]></Name>
+					<X>100</X><Y>310</Y>
+					<Label><X>10</X><Y>0</Y></Label>
+					<PublicFlag>false</PublicFlag>
+					<PresentationFlag>true</PresentationFlag>
+					<ShowLabel>false</ShowLabel>
+					<Color/>
+					<LineWidth>1</LineWidth>
+					<Delay>false</Delay>
+				</Link><Link SourceId="1760000000023" TargetId="1800000000011" Polarity="null">
+					<Height>18.0</Height>
+					<PolarityType>NONE</PolarityType>
+					<PolarityCustomChar>x</PolarityCustomChar>
+					<PolarityPosition>0.95</PolarityPosition>
+					<Direction><X>800</X><Y>-160</Y></Direction>
+					<Id><![CDATA[1800000000070]]></Id>
+					<Name><![CDATA[CashBalance - AvailableFunds]]></Name>
+					<X>100</X><Y>310</Y>
+					<Label><X>10</X><Y>0</Y></Label>
+					<PublicFlag>false</PublicFlag>
+					<PresentationFlag>true</PresentationFlag>
+					<ShowLabel>false</ShowLabel>
+					<Color/>
+					<LineWidth>1</LineWidth>
+					<Delay>false</Delay>
+				</Link><Link SourceId="1760000000026" TargetId="1800000000011" Polarity="null">
+					<Height>18.0</Height>
+					<PolarityType>NONE</PolarityType>
+					<PolarityCustomChar>x</PolarityCustomChar>
+					<PolarityPosition>0.95</PolarityPosition>
+					<Direction><X>800</X><Y>-160</Y></Direction>
+					<Id><![CDATA[1800000000071]]></Id>
+					<Name><![CDATA[IncomeFlow - AvailableFunds]]></Name>
+					<X>100</X><Y>310</Y>
+					<Label><X>10</X><Y>0</Y></Label>
+					<PublicFlag>false</PublicFlag>
+					<PresentationFlag>true</PresentationFlag>
+					<ShowLabel>false</ShowLabel>
+					<Color/>
+					<LineWidth>1</LineWidth>
+					<Delay>false</Delay>
+				</Link><Link SourceId="1800000000002" TargetId="1800000000011" Polarity="null">
+					<Height>18.0</Height>
+					<PolarityType>NONE</PolarityType>
+					<PolarityCustomChar>x</PolarityCustomChar>
+					<PolarityPosition>0.95</PolarityPosition>
+					<Direction><X>800</X><Y>-160</Y></Direction>
+					<Id><![CDATA[1800000000072]]></Id>
+					<Name><![CDATA[LiquidityHorizon - AvailableFunds]]></Name>
+					<X>100</X><Y>310</Y>
+					<Label><X>10</X><Y>0</Y></Label>
+					<PublicFlag>false</PublicFlag>
+					<PresentationFlag>true</PresentationFlag>
+					<ShowLabel>false</ShowLabel>
+					<Color/>
+					<LineWidth>1</LineWidth>
+					<Delay>false</Delay>
+				</Link><Link SourceId="1760000000012" TargetId="1800000000012" Polarity="null">
+					<Height>18.0</Height>
+					<PolarityType>NONE</PolarityType>
+					<PolarityCustomChar>x</PolarityCustomChar>
+					<PolarityPosition>0.95</PolarityPosition>
+					<Direction><X>800</X><Y>-160</Y></Direction>
+					<Id><![CDATA[1800000000073]]></Id>
+					<Name><![CDATA[FixedCosts - OperatingObligations]]></Name>
+					<X>100</X><Y>310</Y>
+					<Label><X>10</X><Y>0</Y></Label>
+					<PublicFlag>false</PublicFlag>
+					<PresentationFlag>true</PresentationFlag>
+					<ShowLabel>false</ShowLabel>
+					<Color/>
+					<LineWidth>1</LineWidth>
+					<Delay>false</Delay>
+				</Link><Link SourceId="1760000000019" TargetId="1800000000012" Polarity="null">
+					<Height>18.0</Height>
+					<PolarityType>NONE</PolarityType>
+					<PolarityCustomChar>x</PolarityCustomChar>
+					<PolarityPosition>0.95</PolarityPosition>
+					<Direction><X>800</X><Y>-160</Y></Direction>
+					<Id><![CDATA[1800000000074]]></Id>
+					<Name><![CDATA[OpCosts - OperatingObligations]]></Name>
+					<X>100</X><Y>310</Y>
+					<Label><X>10</X><Y>0</Y></Label>
+					<PublicFlag>false</PublicFlag>
+					<PresentationFlag>true</PresentationFlag>
+					<ShowLabel>false</ShowLabel>
+					<Color/>
+					<LineWidth>1</LineWidth>
+					<Delay>false</Delay>
+				</Link><Link SourceId="1800000000011" TargetId="1800000000013" Polarity="null">
+					<Height>18.0</Height>
+					<PolarityType>NONE</PolarityType>
+					<PolarityCustomChar>x</PolarityCustomChar>
+					<PolarityPosition>0.95</PolarityPosition>
+					<Direction><X>800</X><Y>-160</Y></Direction>
+					<Id><![CDATA[1800000000075]]></Id>
+					<Name><![CDATA[AvailableFunds - PaidOperatingCosts]]></Name>
+					<X>100</X><Y>310</Y>
+					<Label><X>10</X><Y>0</Y></Label>
+					<PublicFlag>false</PublicFlag>
+					<PresentationFlag>true</PresentationFlag>
+					<ShowLabel>false</ShowLabel>
+					<Color/>
+					<LineWidth>1</LineWidth>
+					<Delay>false</Delay>
+				</Link><Link SourceId="1800000000012" TargetId="1800000000013" Polarity="null">
+					<Height>18.0</Height>
+					<PolarityType>NONE</PolarityType>
+					<PolarityCustomChar>x</PolarityCustomChar>
+					<PolarityPosition>0.95</PolarityPosition>
+					<Direction><X>800</X><Y>-160</Y></Direction>
+					<Id><![CDATA[1800000000076]]></Id>
+					<Name><![CDATA[OperatingObligations - PaidOperatingCosts]]></Name>
+					<X>100</X><Y>310</Y>
+					<Label><X>10</X><Y>0</Y></Label>
+					<PublicFlag>false</PublicFlag>
+					<PresentationFlag>true</PresentationFlag>
+					<ShowLabel>false</ShowLabel>
+					<Color/>
+					<LineWidth>1</LineWidth>
+					<Delay>false</Delay>
+				</Link><Link SourceId="1800000000012" TargetId="1800000000014" Polarity="null">
+					<Height>18.0</Height>
+					<PolarityType>NONE</PolarityType>
+					<PolarityCustomChar>x</PolarityCustomChar>
+					<PolarityPosition>0.95</PolarityPosition>
+					<Direction><X>800</X><Y>-160</Y></Direction>
+					<Id><![CDATA[1800000000077]]></Id>
+					<Name><![CDATA[OperatingObligations - UnpaidOperatingCosts]]></Name>
+					<X>100</X><Y>310</Y>
+					<Label><X>10</X><Y>0</Y></Label>
+					<PublicFlag>false</PublicFlag>
+					<PresentationFlag>true</PresentationFlag>
+					<ShowLabel>false</ShowLabel>
+					<Color/>
+					<LineWidth>1</LineWidth>
+					<Delay>false</Delay>
+				</Link><Link SourceId="1800000000013" TargetId="1800000000014" Polarity="null">
+					<Height>18.0</Height>
+					<PolarityType>NONE</PolarityType>
+					<PolarityCustomChar>x</PolarityCustomChar>
+					<PolarityPosition>0.95</PolarityPosition>
+					<Direction><X>800</X><Y>-160</Y></Direction>
+					<Id><![CDATA[1800000000078]]></Id>
+					<Name><![CDATA[PaidOperatingCosts - UnpaidOperatingCosts]]></Name>
+					<X>100</X><Y>310</Y>
+					<Label><X>10</X><Y>0</Y></Label>
+					<PublicFlag>false</PublicFlag>
+					<PresentationFlag>true</PresentationFlag>
+					<ShowLabel>false</ShowLabel>
+					<Color/>
+					<LineWidth>1</LineWidth>
+					<Delay>false</Delay>
+				</Link><Link SourceId="1800000000017" TargetId="1800000000015" Polarity="null">
+					<Height>18.0</Height>
+					<PolarityType>NONE</PolarityType>
+					<PolarityCustomChar>x</PolarityCustomChar>
+					<PolarityPosition>0.95</PolarityPosition>
+					<Direction><X>800</X><Y>-160</Y></Direction>
+					<Id><![CDATA[1800000000079]]></Id>
+					<Name><![CDATA[DebtRepayment - UnpaidObligations]]></Name>
+					<X>100</X><Y>310</Y>
+					<Label><X>10</X><Y>0</Y></Label>
+					<PublicFlag>false</PublicFlag>
+					<PresentationFlag>true</PresentationFlag>
+					<ShowLabel>false</ShowLabel>
+					<Color/>
+					<LineWidth>1</LineWidth>
+					<Delay>false</Delay>
+				</Link><Link SourceId="1800000000016" TargetId="1800000000015" Polarity="null">
+					<Height>18.0</Height>
+					<PolarityType>NONE</PolarityType>
+					<PolarityCustomChar>x</PolarityCustomChar>
+					<PolarityPosition>0.95</PolarityPosition>
+					<Direction><X>800</X><Y>-160</Y></Direction>
+					<Id><![CDATA[1800000000080]]></Id>
+					<Name><![CDATA[UnpaidAccrual - UnpaidObligations]]></Name>
+					<X>100</X><Y>310</Y>
+					<Label><X>10</X><Y>0</Y></Label>
+					<PublicFlag>false</PublicFlag>
+					<PresentationFlag>true</PresentationFlag>
+					<ShowLabel>false</ShowLabel>
+					<Color/>
+					<LineWidth>1</LineWidth>
+					<Delay>false</Delay>
+				</Link><Link SourceId="1800000000014" TargetId="1800000000016" Polarity="null">
+					<Height>18.0</Height>
+					<PolarityType>NONE</PolarityType>
+					<PolarityCustomChar>x</PolarityCustomChar>
+					<PolarityPosition>0.95</PolarityPosition>
+					<Direction><X>800</X><Y>-160</Y></Direction>
+					<Id><![CDATA[1800000000081]]></Id>
+					<Name><![CDATA[UnpaidOperatingCosts - UnpaidAccrual]]></Name>
+					<X>100</X><Y>310</Y>
+					<Label><X>10</X><Y>0</Y></Label>
+					<PublicFlag>false</PublicFlag>
+					<PresentationFlag>true</PresentationFlag>
+					<ShowLabel>false</ShowLabel>
+					<Color/>
+					<LineWidth>1</LineWidth>
+					<Delay>false</Delay>
+				</Link><Link SourceId="1800000000011" TargetId="1800000000017" Polarity="null">
+					<Height>18.0</Height>
+					<PolarityType>NONE</PolarityType>
+					<PolarityCustomChar>x</PolarityCustomChar>
+					<PolarityPosition>0.95</PolarityPosition>
+					<Direction><X>800</X><Y>-160</Y></Direction>
+					<Id><![CDATA[1800000000082]]></Id>
+					<Name><![CDATA[AvailableFunds - DebtRepayment]]></Name>
+					<X>100</X><Y>310</Y>
+					<Label><X>10</X><Y>0</Y></Label>
+					<PublicFlag>false</PublicFlag>
+					<PresentationFlag>true</PresentationFlag>
+					<ShowLabel>false</ShowLabel>
+					<Color/>
+					<LineWidth>1</LineWidth>
+					<Delay>false</Delay>
+				</Link><Link SourceId="1800000000002" TargetId="1800000000017" Polarity="null">
+					<Height>18.0</Height>
+					<PolarityType>NONE</PolarityType>
+					<PolarityCustomChar>x</PolarityCustomChar>
+					<PolarityPosition>0.95</PolarityPosition>
+					<Direction><X>800</X><Y>-160</Y></Direction>
+					<Id><![CDATA[1800000000083]]></Id>
+					<Name><![CDATA[LiquidityHorizon - DebtRepayment]]></Name>
+					<X>100</X><Y>310</Y>
+					<Label><X>10</X><Y>0</Y></Label>
+					<PublicFlag>false</PublicFlag>
+					<PresentationFlag>true</PresentationFlag>
+					<ShowLabel>false</ShowLabel>
+					<Color/>
+					<LineWidth>1</LineWidth>
+					<Delay>false</Delay>
+				</Link><Link SourceId="1800000000013" TargetId="1800000000017" Polarity="null">
+					<Height>18.0</Height>
+					<PolarityType>NONE</PolarityType>
+					<PolarityCustomChar>x</PolarityCustomChar>
+					<PolarityPosition>0.95</PolarityPosition>
+					<Direction><X>800</X><Y>-160</Y></Direction>
+					<Id><![CDATA[1800000000084]]></Id>
+					<Name><![CDATA[PaidOperatingCosts - DebtRepayment]]></Name>
+					<X>100</X><Y>310</Y>
+					<Label><X>10</X><Y>0</Y></Label>
+					<PublicFlag>false</PublicFlag>
+					<PresentationFlag>true</PresentationFlag>
+					<ShowLabel>false</ShowLabel>
+					<Color/>
+					<LineWidth>1</LineWidth>
+					<Delay>false</Delay>
+				</Link><Link SourceId="1800000000015" TargetId="1800000000017" Polarity="null">
+					<Height>18.0</Height>
+					<PolarityType>NONE</PolarityType>
+					<PolarityCustomChar>x</PolarityCustomChar>
+					<PolarityPosition>0.95</PolarityPosition>
+					<Direction><X>800</X><Y>-160</Y></Direction>
+					<Id><![CDATA[1800000000085]]></Id>
+					<Name><![CDATA[UnpaidObligations - DebtRepayment]]></Name>
+					<X>100</X><Y>310</Y>
+					<Label><X>10</X><Y>0</Y></Label>
+					<PublicFlag>false</PublicFlag>
+					<PresentationFlag>true</PresentationFlag>
+					<ShowLabel>false</ShowLabel>
+					<Color/>
+					<LineWidth>1</LineWidth>
+					<Delay>false</Delay>
+				</Link><Link SourceId="1760000000014" TargetId="1800000000018" Polarity="null">
+					<Height>18.0</Height>
+					<PolarityType>NONE</PolarityType>
+					<PolarityCustomChar>x</PolarityCustomChar>
+					<PolarityPosition>0.95</PolarityPosition>
+					<Direction><X>800</X><Y>-160</Y></Direction>
+					<Id><![CDATA[1800000000086]]></Id>
+					<Name><![CDATA[DevelopmentBudget - AccruedExpenses]]></Name>
+					<X>100</X><Y>310</Y>
+					<Label><X>10</X><Y>0</Y></Label>
+					<PublicFlag>false</PublicFlag>
+					<PresentationFlag>true</PresentationFlag>
+					<ShowLabel>false</ShowLabel>
+					<Color/>
+					<LineWidth>1</LineWidth>
+					<Delay>false</Delay>
+				</Link><Link SourceId="1800000000012" TargetId="1800000000018" Polarity="null">
+					<Height>18.0</Height>
+					<PolarityType>NONE</PolarityType>
+					<PolarityCustomChar>x</PolarityCustomChar>
+					<PolarityPosition>0.95</PolarityPosition>
+					<Direction><X>800</X><Y>-160</Y></Direction>
+					<Id><![CDATA[1800000000087]]></Id>
+					<Name><![CDATA[OperatingObligations - AccruedExpenses]]></Name>
+					<X>100</X><Y>310</Y>
+					<Label><X>10</X><Y>0</Y></Label>
+					<PublicFlag>false</PublicFlag>
+					<PresentationFlag>true</PresentationFlag>
+					<ShowLabel>false</ShowLabel>
+					<Color/>
+					<LineWidth>1</LineWidth>
+					<Delay>false</Delay>
+				</Link><Link SourceId="1800000000018" TargetId="1800000000019" Polarity="null">
+					<Height>18.0</Height>
+					<PolarityType>NONE</PolarityType>
+					<PolarityCustomChar>x</PolarityCustomChar>
+					<PolarityPosition>0.95</PolarityPosition>
+					<Direction><X>800</X><Y>-160</Y></Direction>
+					<Id><![CDATA[1800000000088]]></Id>
+					<Name><![CDATA[AccruedExpenses - Profit]]></Name>
+					<X>100</X><Y>310</Y>
+					<Label><X>10</X><Y>0</Y></Label>
+					<PublicFlag>false</PublicFlag>
+					<PresentationFlag>true</PresentationFlag>
+					<ShowLabel>false</ShowLabel>
+					<Color/>
+					<LineWidth>1</LineWidth>
+					<Delay>false</Delay>
+				</Link><Link SourceId="1760000000026" TargetId="1800000000019" Polarity="null">
+					<Height>18.0</Height>
+					<PolarityType>NONE</PolarityType>
+					<PolarityCustomChar>x</PolarityCustomChar>
+					<PolarityPosition>0.95</PolarityPosition>
+					<Direction><X>800</X><Y>-160</Y></Direction>
+					<Id><![CDATA[1800000000089]]></Id>
+					<Name><![CDATA[IncomeFlow - Profit]]></Name>
+					<X>100</X><Y>310</Y>
+					<Label><X>10</X><Y>0</Y></Label>
+					<PublicFlag>false</PublicFlag>
+					<PresentationFlag>true</PresentationFlag>
+					<ShowLabel>false</ShowLabel>
+					<Color/>
+					<LineWidth>1</LineWidth>
+					<Delay>false</Delay>
+				</Link><Link SourceId="1760000000016" TargetId="1800000000020" Polarity="null">
+					<Height>18.0</Height>
+					<PolarityType>NONE</PolarityType>
+					<PolarityCustomChar>x</PolarityCustomChar>
+					<PolarityPosition>0.95</PolarityPosition>
+					<Direction><X>800</X><Y>-160</Y></Direction>
+					<Id><![CDATA[1800000000090]]></Id>
+					<Name><![CDATA[QualBudget - QualityImprovement]]></Name>
+					<X>100</X><Y>310</Y>
+					<Label><X>10</X><Y>0</Y></Label>
+					<PublicFlag>false</PublicFlag>
+					<PresentationFlag>true</PresentationFlag>
+					<ShowLabel>false</ShowLabel>
+					<Color/>
+					<LineWidth>1</LineWidth>
+					<Delay>false</Delay>
+				</Link><Link SourceId="1760000000017" TargetId="1800000000020" Polarity="null">
+					<Height>18.0</Height>
+					<PolarityType>NONE</PolarityType>
+					<PolarityCustomChar>x</PolarityCustomChar>
+					<PolarityPosition>0.95</PolarityPosition>
+					<Direction><X>800</X><Y>-160</Y></Direction>
+					<Id><![CDATA[1800000000091]]></Id>
+					<Name><![CDATA[Quality - QualityImprovement]]></Name>
+					<X>100</X><Y>310</Y>
+					<Label><X>10</X><Y>0</Y></Label>
+					<PublicFlag>false</PublicFlag>
+					<PresentationFlag>true</PresentationFlag>
+					<ShowLabel>false</ShowLabel>
+					<Color/>
+					<LineWidth>1</LineWidth>
+					<Delay>false</Delay>
+				</Link><Link SourceId="1800000000005" TargetId="1800000000020" Polarity="null">
+					<Height>18.0</Height>
+					<PolarityType>NONE</PolarityType>
+					<PolarityCustomChar>x</PolarityCustomChar>
+					<PolarityPosition>0.95</PolarityPosition>
+					<Direction><X>800</X><Y>-160</Y></Direction>
+					<Id><![CDATA[1800000000092]]></Id>
+					<Name><![CDATA[QualityDevelopmentTime - QualityImprovement]]></Name>
+					<X>100</X><Y>310</Y>
+					<Label><X>10</X><Y>0</Y></Label>
+					<PublicFlag>false</PublicFlag>
+					<PresentationFlag>true</PresentationFlag>
+					<ShowLabel>false</ShowLabel>
+					<Color/>
+					<LineWidth>1</LineWidth>
+					<Delay>false</Delay>
+				</Link><Link SourceId="1800000000004" TargetId="1800000000020" Polarity="null">
+					<Height>18.0</Height>
+					<PolarityType>NONE</PolarityType>
+					<PolarityCustomChar>x</PolarityCustomChar>
+					<PolarityPosition>0.95</PolarityPosition>
+					<Direction><X>800</X><Y>-160</Y></Direction>
+					<Id><![CDATA[1800000000093]]></Id>
+					<Name><![CDATA[QualityInvestmentScale - QualityImprovement]]></Name>
+					<X>100</X><Y>310</Y>
+					<Label><X>10</X><Y>0</Y></Label>
+					<PublicFlag>false</PublicFlag>
+					<PresentationFlag>true</PresentationFlag>
+					<ShowLabel>false</ShowLabel>
+					<Color/>
+					<LineWidth>1</LineWidth>
+					<Delay>false</Delay>
+				</Link><Link SourceId="1760000000017" TargetId="1800000000021" Polarity="null">
+					<Height>18.0</Height>
+					<PolarityType>NONE</PolarityType>
+					<PolarityCustomChar>x</PolarityCustomChar>
+					<PolarityPosition>0.95</PolarityPosition>
+					<Direction><X>800</X><Y>-160</Y></Direction>
+					<Id><![CDATA[1800000000094]]></Id>
+					<Name><![CDATA[Quality - QualityDecay]]></Name>
+					<X>100</X><Y>310</Y>
+					<Label><X>10</X><Y>0</Y></Label>
+					<PublicFlag>false</PublicFlag>
+					<PresentationFlag>true</PresentationFlag>
+					<ShowLabel>false</ShowLabel>
+					<Color/>
+					<LineWidth>1</LineWidth>
+					<Delay>false</Delay>
+				</Link><Link SourceId="1800000000006" TargetId="1800000000021" Polarity="null">
+					<Height>18.0</Height>
+					<PolarityType>NONE</PolarityType>
+					<PolarityCustomChar>x</PolarityCustomChar>
+					<PolarityPosition>0.95</PolarityPosition>
+					<Direction><X>800</X><Y>-160</Y></Direction>
+					<Id><![CDATA[1800000000095]]></Id>
+					<Name><![CDATA[QualityLifetime - QualityDecay]]></Name>
+					<X>100</X><Y>310</Y>
+					<Label><X>10</X><Y>0</Y></Label>
+					<PublicFlag>false</PublicFlag>
+					<PresentationFlag>true</PresentationFlag>
+					<ShowLabel>false</ShowLabel>
+					<Color/>
+					<LineWidth>1</LineWidth>
+					<Delay>false</Delay>
+				</Link><Link SourceId="1760000000025" TargetId="1800000000022" Polarity="null">
+					<Height>18.0</Height>
+					<PolarityType>NONE</PolarityType>
+					<PolarityCustomChar>x</PolarityCustomChar>
+					<PolarityPosition>0.95</PolarityPosition>
+					<Direction><X>800</X><Y>-160</Y></Direction>
+					<Id><![CDATA[1800000000096]]></Id>
+					<Name><![CDATA[Churn - FormerUsers]]></Name>
+					<X>100</X><Y>310</Y>
+					<Label><X>10</X><Y>0</Y></Label>
+					<PublicFlag>false</PublicFlag>
+					<PresentationFlag>true</PresentationFlag>
+					<ShowLabel>false</ShowLabel>
+					<Color/>
+					<LineWidth>1</LineWidth>
+					<Delay>false</Delay>
+				</Link><Link SourceId="1800000000025" TargetId="1800000000022" Polarity="null">
+					<Height>18.0</Height>
+					<PolarityType>NONE</PolarityType>
+					<PolarityCustomChar>x</PolarityCustomChar>
+					<PolarityPosition>0.95</PolarityPosition>
+					<Direction><X>800</X><Y>-160</Y></Direction>
+					<Id><![CDATA[1800000000097]]></Id>
+					<Name><![CDATA[PermanentExit - FormerUsers]]></Name>
+					<X>100</X><Y>310</Y>
+					<Label><X>10</X><Y>0</Y></Label>
+					<PublicFlag>false</PublicFlag>
+					<PresentationFlag>true</PresentationFlag>
+					<ShowLabel>false</ShowLabel>
+					<Color/>
+					<LineWidth>1</LineWidth>
+					<Delay>false</Delay>
+				</Link><Link SourceId="1800000000024" TargetId="1800000000022" Polarity="null">
+					<Height>18.0</Height>
+					<PolarityType>NONE</PolarityType>
+					<PolarityCustomChar>x</PolarityCustomChar>
+					<PolarityPosition>0.95</PolarityPosition>
+					<Direction><X>800</X><Y>-160</Y></Direction>
+					<Id><![CDATA[1800000000098]]></Id>
+					<Name><![CDATA[ReturningUsers - FormerUsers]]></Name>
+					<X>100</X><Y>310</Y>
+					<Label><X>10</X><Y>0</Y></Label>
+					<PublicFlag>false</PublicFlag>
+					<PresentationFlag>true</PresentationFlag>
+					<ShowLabel>false</ShowLabel>
+					<Color/>
+					<LineWidth>1</LineWidth>
+					<Delay>false</Delay>
+				</Link><Link SourceId="1800000000025" TargetId="1800000000023" Polarity="null">
+					<Height>18.0</Height>
+					<PolarityType>NONE</PolarityType>
+					<PolarityCustomChar>x</PolarityCustomChar>
+					<PolarityPosition>0.95</PolarityPosition>
+					<Direction><X>800</X><Y>-160</Y></Direction>
+					<Id><![CDATA[1800000000099]]></Id>
+					<Name><![CDATA[PermanentExit - LostUsers]]></Name>
+					<X>100</X><Y>310</Y>
+					<Label><X>10</X><Y>0</Y></Label>
+					<PublicFlag>false</PublicFlag>
+					<PresentationFlag>true</PresentationFlag>
+					<ShowLabel>false</ShowLabel>
+					<Color/>
+					<LineWidth>1</LineWidth>
+					<Delay>false</Delay>
+				</Link><Link SourceId="1800000000022" TargetId="1800000000024" Polarity="null">
+					<Height>18.0</Height>
+					<PolarityType>NONE</PolarityType>
+					<PolarityCustomChar>x</PolarityCustomChar>
+					<PolarityPosition>0.95</PolarityPosition>
+					<Direction><X>800</X><Y>-160</Y></Direction>
+					<Id><![CDATA[1800000000100]]></Id>
+					<Name><![CDATA[FormerUsers - ReturningUsers]]></Name>
+					<X>100</X><Y>310</Y>
+					<Label><X>10</X><Y>0</Y></Label>
+					<PublicFlag>false</PublicFlag>
+					<PresentationFlag>true</PresentationFlag>
+					<ShowLabel>false</ShowLabel>
+					<Color/>
+					<LineWidth>1</LineWidth>
+					<Delay>false</Delay>
+				</Link><Link SourceId="1800000000007" TargetId="1800000000024" Polarity="null">
+					<Height>18.0</Height>
+					<PolarityType>NONE</PolarityType>
+					<PolarityCustomChar>x</PolarityCustomChar>
+					<PolarityPosition>0.95</PolarityPosition>
+					<Direction><X>800</X><Y>-160</Y></Direction>
+					<Id><![CDATA[1800000000101]]></Id>
+					<Name><![CDATA[ReturnDelay - ReturningUsers]]></Name>
+					<X>100</X><Y>310</Y>
+					<Label><X>10</X><Y>0</Y></Label>
+					<PublicFlag>false</PublicFlag>
+					<PresentationFlag>true</PresentationFlag>
+					<ShowLabel>false</ShowLabel>
+					<Color/>
+					<LineWidth>1</LineWidth>
+					<Delay>false</Delay>
+				</Link><Link SourceId="1800000000008" TargetId="1800000000024" Polarity="null">
+					<Height>18.0</Height>
+					<PolarityType>NONE</PolarityType>
+					<PolarityCustomChar>x</PolarityCustomChar>
+					<PolarityPosition>0.95</PolarityPosition>
+					<Direction><X>800</X><Y>-160</Y></Direction>
+					<Id><![CDATA[1800000000102]]></Id>
+					<Name><![CDATA[ReturnFraction - ReturningUsers]]></Name>
+					<X>100</X><Y>310</Y>
+					<Label><X>10</X><Y>0</Y></Label>
+					<PublicFlag>false</PublicFlag>
+					<PresentationFlag>true</PresentationFlag>
+					<ShowLabel>false</ShowLabel>
+					<Color/>
+					<LineWidth>1</LineWidth>
+					<Delay>false</Delay>
+				</Link><Link SourceId="1800000000022" TargetId="1800000000025" Polarity="null">
+					<Height>18.0</Height>
+					<PolarityType>NONE</PolarityType>
+					<PolarityCustomChar>x</PolarityCustomChar>
+					<PolarityPosition>0.95</PolarityPosition>
+					<Direction><X>800</X><Y>-160</Y></Direction>
+					<Id><![CDATA[1800000000103]]></Id>
+					<Name><![CDATA[FormerUsers - PermanentExit]]></Name>
+					<X>100</X><Y>310</Y>
+					<Label><X>10</X><Y>0</Y></Label>
+					<PublicFlag>false</PublicFlag>
+					<PresentationFlag>true</PresentationFlag>
+					<ShowLabel>false</ShowLabel>
+					<Color/>
+					<LineWidth>1</LineWidth>
+					<Delay>false</Delay>
+				</Link><Link SourceId="1800000000009" TargetId="1800000000025" Polarity="null">
+					<Height>18.0</Height>
+					<PolarityType>NONE</PolarityType>
+					<PolarityCustomChar>x</PolarityCustomChar>
+					<PolarityPosition>0.95</PolarityPosition>
+					<Direction><X>800</X><Y>-160</Y></Direction>
+					<Id><![CDATA[1800000000104]]></Id>
+					<Name><![CDATA[PermanentExitDelay - PermanentExit]]></Name>
+					<X>100</X><Y>310</Y>
+					<Label><X>10</X><Y>0</Y></Label>
+					<PublicFlag>false</PublicFlag>
+					<PresentationFlag>true</PresentationFlag>
+					<ShowLabel>false</ShowLabel>
+					<Color/>
+					<LineWidth>1</LineWidth>
+					<Delay>false</Delay>
+				</Link><Link SourceId="1800000000008" TargetId="1800000000025" Polarity="null">
+					<Height>18.0</Height>
+					<PolarityType>NONE</PolarityType>
+					<PolarityCustomChar>x</PolarityCustomChar>
+					<PolarityPosition>0.95</PolarityPosition>
+					<Direction><X>800</X><Y>-160</Y></Direction>
+					<Id><![CDATA[1800000000105]]></Id>
+					<Name><![CDATA[ReturnFraction - PermanentExit]]></Name>
+					<X>100</X><Y>310</Y>
+					<Label><X>10</X><Y>0</Y></Label>
+					<PublicFlag>false</PublicFlag>
+					<PresentationFlag>true</PresentationFlag>
+					<ShowLabel>false</ShowLabel>
+					<Color/>
+					<LineWidth>1</LineWidth>
+					<Delay>false</Delay>
+				</Link></Dependences>
+			<Presentation>
+				<Level>
+					<Id>1796806974125</Id>
+					<Name><![CDATA[level]]></Name>
+					<X>0</X><Y>0</Y>
+					<Label><X>10</X><Y>0</Y></Label>
+					<PublicFlag>true</PublicFlag>
+					<PresentationFlag>true</PresentationFlag>
+					<ShowLabel>false</ShowLabel>
+					<DrawMode>SHAPE_DRAW_2D3D</DrawMode>
+					<Z>0</Z>
+					<LevelVisibility>DIM_NON_CURRENT</LevelVisibility>
+					<Presentation>
+    			<TimePlot>
+					<Id>1760000000201</Id>
+					<Name><![CDATA[cashBalancePlot]]></Name>
+					<X>60</X><Y>600</Y>
+					<Label><X>0</X><Y>-10</Y></Label>
+					<PublicFlag>true</PublicFlag>
+					<PresentationFlag>true</PresentationFlag>
+					<ShowLabel>false</ShowLabel>
+					<DrawMode>SHAPE_DRAW_2D3D</DrawMode>
+					<AutoUpdate>true</AutoUpdate>
+					<RecurrenceProperties>
+						<Id>1760000000202</Id>
+						<OccurrenceAtTime>true</OccurrenceAtTime>
+						<OccurrenceDate>1796889600000</OccurrenceDate>
+						<OccurrenceTime Class="CodeUnitValue">
+							<Code><![CDATA[0]]></Code>
+							<Unit Class="TimeUnits"><![CDATA[MONTH]]></Unit>
+						</OccurrenceTime>
+						<RecurrenceCode Class="CodeUnitValue">
+							<Code><![CDATA[0.25]]></Code>
+							<Unit Class="TimeUnits"><![CDATA[MONTH]]></Unit>
+						</RecurrenceCode>
+					</RecurrenceProperties>
+					<EmbeddedIcon>false</EmbeddedIcon>
+					<Width>480</Width>
+					<Height>240</Height>
+					<BackgroundColor/>
+					<BorderColor/>
+					<ChartArea>
+						<XOffset>70</XOffset>
+						<YOffset>20</YOffset>
+						<Width>390</Width>
+						<Height>160</Height>
+						<BackgroundColor>-1</BackgroundColor>
+						<BorderColor>-16777216</BorderColor>
+						<GridColor>-12566464</GridColor>
+					</ChartArea>
+					<Legend>
+						<Place>SOUTH</Place>
+						<TextColor>-16777216</TextColor>
+						<Size>35</Size>
+					</Legend>
+					<Labels>
+						<HorLabelsPosition>DEFAULT</HorLabelsPosition>
+						<VerLabelsPosition>DEFAULT</VerLabelsPosition>
+						<TextColor>-12566464</TextColor>
+					</Labels>
+					<ShowLegend>true</ShowLegend>
+					<TimeWindowsMovementType>MOVEMENT_WITH_TIME</TimeWindowsMovementType>
+					<TimeWindowUnits>MODEL_TIME_UNIT</TimeWindowUnits>
+					<VerScaleFromExpression><![CDATA[0]]></VerScaleFromExpression>
+					<VerScaleToExpression><![CDATA[1]]></VerScaleToExpression>
+					<VerScaleType>AUTO</VerScaleType>
+					<DrawLine>true</DrawLine>
+					<Interpolation>LINEAR</Interpolation>
+					<DatasetExpression>
+						<Title><![CDATA[Остаток денег (CashBalance)]]></Title>
+						<Id>1760000000203</Id>
+						<Expression><![CDATA[cashBalanceDS]]></Expression>
+						<Color>-16776961</Color>
+						<Expression2><![CDATA[CashBalance]]></Expression2>
+						<Expression2Flag>true</Expression2Flag>
+						<PointStyle>NONE</PointStyle>
+						<LineWidth>2.5</LineWidth>
+					</DatasetExpression>
+					<DatasetExpression>
+						<Title><![CDATA[Окупаемость (0)]]></Title>
+						<Id>1760000000204</Id>
+						<Expression><![CDATA[zeroLineDS]]></Expression>
+						<Color>-65536</Color>
+						<Expression2><![CDATA[0]]></Expression2>
+						<Expression2Flag>true</Expression2Flag>
+						<PointStyle>NONE</PointStyle>
+						<LineWidth>1.0</LineWidth>
+					</DatasetExpression>
+					<SamplesToKeep>300</SamplesToKeep>
+					<TimeWindowExpression><![CDATA[60]]></TimeWindowExpression>
+					<FillAreaUnderLine>false</FillAreaUnderLine>
+					<LabelFormat>MODEL_TIME_UNITS</LabelFormat>
+    			</TimePlot>
+    			<TimePlot>
+					<Id>1760000000211</Id>
+					<Name><![CDATA[flowsPlot]]></Name>
+					<X>580</X><Y>600</Y>
+					<Label><X>0</X><Y>-10</Y></Label>
+					<PublicFlag>true</PublicFlag>
+					<PresentationFlag>true</PresentationFlag>
+					<ShowLabel>false</ShowLabel>
+					<DrawMode>SHAPE_DRAW_2D3D</DrawMode>
+					<AutoUpdate>true</AutoUpdate>
+					<RecurrenceProperties>
+						<Id>1760000000212</Id>
+						<OccurrenceAtTime>true</OccurrenceAtTime>
+						<OccurrenceDate>1796889600000</OccurrenceDate>
+						<OccurrenceTime Class="CodeUnitValue">
+							<Code><![CDATA[0]]></Code>
+							<Unit Class="TimeUnits"><![CDATA[MONTH]]></Unit>
+						</OccurrenceTime>
+						<RecurrenceCode Class="CodeUnitValue">
+							<Code><![CDATA[0.25]]></Code>
+							<Unit Class="TimeUnits"><![CDATA[MONTH]]></Unit>
+						</RecurrenceCode>
+					</RecurrenceProperties>
+					<EmbeddedIcon>false</EmbeddedIcon>
+					<Width>480</Width>
+					<Height>240</Height>
+					<BackgroundColor/>
+					<BorderColor/>
+					<ChartArea>
+						<XOffset>70</XOffset>
+						<YOffset>20</YOffset>
+						<Width>390</Width>
+						<Height>160</Height>
+						<BackgroundColor>-1</BackgroundColor>
+						<BorderColor>-16777216</BorderColor>
+						<GridColor>-12566464</GridColor>
+					</ChartArea>
+					<Legend>
+						<Place>SOUTH</Place>
+						<TextColor>-16777216</TextColor>
+						<Size>35</Size>
+					</Legend>
+					<Labels>
+						<HorLabelsPosition>DEFAULT</HorLabelsPosition>
+						<VerLabelsPosition>DEFAULT</VerLabelsPosition>
+						<TextColor>-12566464</TextColor>
+					</Labels>
+					<ShowLegend>true</ShowLegend>
+					<TimeWindowsMovementType>MOVEMENT_WITH_TIME</TimeWindowsMovementType>
+					<TimeWindowUnits>MODEL_TIME_UNIT</TimeWindowUnits>
+					<VerScaleFromExpression><![CDATA[0]]></VerScaleFromExpression>
+					<VerScaleToExpression><![CDATA[1]]></VerScaleToExpression>
+					<VerScaleType>AUTO</VerScaleType>
+					<DrawLine>true</DrawLine>
+					<Interpolation>LINEAR</Interpolation>
+					<DatasetExpression>
+						<Title><![CDATA[Выручка, $/мес]]></Title>
+						<Id>1760000000213</Id>
+						<Expression><![CDATA[incomeDS]]></Expression>
+						<Color>-16744448</Color>
+						<Expression2><![CDATA[IncomeFlow]]></Expression2>
+						<Expression2Flag>true</Expression2Flag>
+						<PointStyle>NONE</PointStyle>
+						<LineWidth>2.0</LineWidth>
+					</DatasetExpression>
+					<DatasetExpression>
+						<Title><![CDATA[Фактические платежи, $/мес]]></Title>
+						<Id>1760000000214</Id>
+						<Expression><![CDATA[expensesDS]]></Expression>
+						<Color>-65536</Color>
+						<Expression2><![CDATA[ExpensesFlow]]></Expression2>
+						<Expression2Flag>true</Expression2Flag>
+						<PointStyle>NONE</PointStyle>
+						<LineWidth>2.0</LineWidth>
+					</DatasetExpression>
+					<SamplesToKeep>300</SamplesToKeep>
+					<TimeWindowExpression><![CDATA[60]]></TimeWindowExpression>
+					<FillAreaUnderLine>false</FillAreaUnderLine>
+					<LabelFormat>MODEL_TIME_UNITS</LabelFormat>
+    			<DatasetExpression>
+						<Title><![CDATA[Прибыль по начислению, $/мес]]></Title>
+						<Id><![CDATA[1800000000106]]></Id>
+						<Expression><![CDATA[ProfitDS]]></Expression>
+						<Color><![CDATA[-16776961]]></Color>
+						<Expression2><![CDATA[Profit]]></Expression2>
+						<Expression2Flag>true</Expression2Flag>
+						<PointStyle>NONE</PointStyle>
+						<LineWidth>2.0</LineWidth>
+					</DatasetExpression><DatasetExpression>
+						<Title><![CDATA[Начисленные расходы, $/мес]]></Title>
+						<Id><![CDATA[1800000000107]]></Id>
+						<Expression><![CDATA[AccruedExpensesDS]]></Expression>
+						<Color><![CDATA[-65281]]></Color>
+						<Expression2><![CDATA[AccruedExpenses]]></Expression2>
+						<Expression2Flag>true</Expression2Flag>
+						<PointStyle>NONE</PointStyle>
+						<LineWidth>2.0</LineWidth>
+					</DatasetExpression></TimePlot>
+					</Presentation>
+				</Level>
+			</Presentation>
+		</ActiveObjectClass>
+	</ActiveObjectClasses>
+	<DifferentialEquationsMethod>EULER</DifferentialEquationsMethod>
+	<MixedEquationsMethod>RK45_NEWTON</MixedEquationsMethod>
+	<AlgebraicEquationsMethod>MODIFIED_NEWTON</AlgebraicEquationsMethod>
+	<AbsoluteAccuracy>1.0E-5</AbsoluteAccuracy>
+	<FixedTimeStep>0.001</FixedTimeStep>
+	<RelativeAccuracy>1.0E-5</RelativeAccuracy>
+	<TimeAccuracy>1.0E-5</TimeAccuracy>
+	<Frame>
+		<Width>1280</Width>
+		<Height>880</Height>
+	</Frame>
+	<Database>
+		<Logging>false</Logging>
+		<AutoExport>false</AutoExport>
+		<ShutdownCompact>false</ShutdownCompact>
+		<ImportSettings>
+		</ImportSettings>
+		<ExportSettings>
+		</ExportSettings>
+	</Database>
+
+	<RunConfiguration ActiveObjectClassId="1796806974121">
+		<Id>1796806974131</Id>
+		<Name><![CDATA[RunConfiguration]]></Name>
+		<MaximumMemory>512</MaximumMemory>
+		<ModelTimeProperties>
+			<StopOption><![CDATA[Stop at specified time]]></StopOption>
+			<InitialDate><![CDATA[1796774400000]]></InitialDate>
+			<InitialTime><![CDATA[0.0]]></InitialTime>
+			<FinalDate><![CDATA[1952294400000]]></FinalDate>
+			<FinalTime><![CDATA[60.0]]></FinalTime>
+		</ModelTimeProperties>
+		<AnimationProperties>
+			<StopNever>true</StopNever>
+			<ExecutionMode>realTimeScaled</ExecutionMode>
+			<RealTimeScale>1.0</RealTimeScale>
+			<EnableZoomAndPanning>true</EnableZoomAndPanning>
+			<EnableDeveloperPanel>false</EnableDeveloperPanel>
+			<ShowDeveloperPanelOnStart>false</ShowDeveloperPanelOnStart>
+		</AnimationProperties>
+		<Inputs>
+		</Inputs>
+		<Outputs>
+		</Outputs>
+	</RunConfiguration>
+	<Experiments>
+		<!--   =========   Simulation Experiment   ========  -->
+		<SimulationExperiment ActiveObjectClassId="1796806974121">
+			<Id>1796806974128</Id>
+			<Name><![CDATA[Simulation]]></Name>
+			<CommandLineArguments/>
+			<MaximumMemory>512</MaximumMemory>
+			<RandomNumberGenerationType>fixedSeed</RandomNumberGenerationType>
+			<CustomGeneratorCode>new Random()</CustomGeneratorCode>
+			<SeedValue>1</SeedValue>
+			<SelectionModeForSimultaneousEvents>LIFO</SelectionModeForSimultaneousEvents>
+			<VmArgs/>
+			<LoadRootFromSnapshot>false</LoadRootFromSnapshot>
+			<Variables>
+				<Variable Class="PlainVariable">
+					<Id>1760000000301</Id>
+					<Name><![CDATA[priceInput]]></Name>
+					<X>50</X><Y>260</Y>
+					<Label><X>10</X><Y>0</Y></Label>
+					<PublicFlag>false</PublicFlag>
+					<PresentationFlag>false</PresentationFlag>
+					<ShowLabel>false</ShowLabel>
+					<Properties SaveInSnapshot="true" Constant="false" AccessType="public" StaticVariable="false">
+						<Type><![CDATA[double]]></Type>
+						<InitialValue Class="CodeValue">
+							<Code><![CDATA[15.0]]></Code>
+						</InitialValue>
+					</Properties>
+				</Variable>
+			</Variables>
+			<Presentation>
+				<Text>
+					<Id>1796806974130</Id>
+					<Name><![CDATA[text]]></Name>
+					<X>50</X><Y>30</Y>
+					<Label><X>10</X><Y>0</Y></Label>
+					<PublicFlag>true</PublicFlag>
+					<PresentationFlag>true</PresentationFlag>
+					<ShowLabel>false</ShowLabel>
+					<DrawMode>SHAPE_DRAW_2D3D</DrawMode>
+					<EmbeddedIcon>false</EmbeddedIcon>
+					<Z>0</Z>
+					<Rotation>0.0</Rotation>
+					<Color>-12490271</Color>
+					<Text><![CDATA[Subscription pricing]]></Text>
+					<Font>
+						<Name>SansSerif</Name>
+						<Size>24</Size>
+						<Style>0</Style>
+					</Font>
+					<Alignment>LEFT</Alignment>
+				</Text>
+				<Text>
+					<Id>1760000000302</Id>
+					<Name><![CDATA[pricePromptLabel]]></Name>
+					<X>50</X><Y>90</Y>
+					<Label><X>10</X><Y>0</Y></Label>
+					<PublicFlag>true</PublicFlag>
+					<PresentationFlag>true</PresentationFlag>
+					<ShowLabel>false</ShowLabel>
+					<DrawMode>SHAPE_DRAW_2D3D</DrawMode>
+					<EmbeddedIcon>false</EmbeddedIcon>
+					<Z>0</Z>
+					<Rotation>0.0</Rotation>
+					<Color>-16777216</Color>
+					<Text><![CDATA[Введите цену подписки (Price, $/мес) до запуска симуляции:]]></Text>
+					<Font>
+						<Name>SansSerif</Name>
+						<Size>14</Size>
+						<Style>1</Style>
+					</Font>
+					<Alignment>LEFT</Alignment>
+				</Text>
+				<Control Type="EditBox">
+					<EmbeddedIcon>false</EmbeddedIcon>
+					<Id>1760000000303</Id>
+					<Name><![CDATA[priceEditBox]]></Name>
+					<X>50</X><Y>120</Y>
+					<Label><X>0</X><Y>-10</Y></Label>
+					<PublicFlag>true</PublicFlag>
+					<PresentationFlag>true</PresentationFlag>
+					<ShowLabel>false</ShowLabel>
+					<DrawMode>SHAPE_DRAW_2D3D</DrawMode>
+					<BasicProperties Width="150" Height="28">
+						<EmbeddedIcon>false</EmbeddedIcon>
+						<FillColor>-1</FillColor>
+						<TextColor>-16777216</TextColor>
+						<Enabled>true</Enabled>
+					</BasicProperties>
+					<ExtendedProperties>
+						<Font Name="Dialog" Size="13" Style="0"/>
+						<LinkTo>true</LinkTo>
+						<Link>priceInput</Link>
+					</ExtendedProperties>
+				</Control>
+				<Text>
+					<Id>1760000000304</Id>
+					<Name><![CDATA[priceHintLabel]]></Name>
+					<X>50</X><Y>160</Y>
+					<Label><X>10</X><Y>0</Y></Label>
+					<PublicFlag>true</PublicFlag>
+					<PresentationFlag>true</PresentationFlag>
+					<ShowLabel>false</ShowLabel>
+					<DrawMode>SHAPE_DRAW_2D3D</DrawMode>
+					<EmbeddedIcon>false</EmbeddedIcon>
+					<Z>0</Z>
+					<Rotation>0.0</Rotation>
+					<Color>-8355712</Color>
+					<Text><![CDATA[Цена должна быть конечным числом > 0. Некорректная цена блокирует расчёт. Стартовый капитал: 4 млн $.]]></Text>
+					<Font>
+						<Name>SansSerif</Name>
+						<Size>12</Size>
+						<Style>0</Style>
+					</Font>
+					<Alignment>LEFT</Alignment>
+				</Text>
+			</Presentation>
+			<Parameters>
+				<Parameter>
+					<ParameterName><![CDATA[Price]]></ParameterName>
+					<ParameterValue Class="CodeValue">
+						<Code><![CDATA[((java.util.function.DoubleSupplier) () -> { if (!Double.isFinite(priceInput) || priceInput <= 0) throw new IllegalArgumentException("priceInput must be finite and greater than zero"); return priceInput; }).getAsDouble()]]></Code>
+					</ParameterValue>
+				</Parameter>
+			</Parameters>
+			<PresentationProperties>
+				<EnableZoomAndPanning>true</EnableZoomAndPanning>
+				<ExecutionMode><![CDATA[realTimeScaled]]></ExecutionMode>
+				<Title><![CDATA[SubscriptionPricing : Simulation]]></Title>
+				<EnableDeveloperPanel>true</EnableDeveloperPanel>
+				<ShowDeveloperPanelOnStart>false</ShowDeveloperPanelOnStart>
+				<RealTimeScale>1.0</RealTimeScale>
+			</PresentationProperties>
+			<ModelTimeProperties>
+				<StopOption><![CDATA[Stop at specified time]]></StopOption>
+				<InitialDate><![CDATA[1796774400000]]></InitialDate>
+				<InitialTime><![CDATA[0.0]]></InitialTime>
+				<FinalDate><![CDATA[1952294400000]]></FinalDate>
+				<FinalTime><![CDATA[60.0]]></FinalTime>
+			</ModelTimeProperties>
+			<BypassInitialScreen>false</BypassInitialScreen>
+		</SimulationExperiment>
+	</Experiments>
+
+    <RequiredLibraryReference>
+		<LibraryName><![CDATA[com.anylogic.libraries.processmodeling]]></LibraryName>
+		<VersionMajor>8</VersionMajor>
+		<VersionMinor>0</VersionMinor>
+		<VersionBuild>5</VersionBuild>
+    </RequiredLibraryReference>
+</Model>
+<ConvertersApplied>
+	<Uuid>3f69ef3d-706e-41a6-8af0-11658c5eef68</Uuid>
+	<Uuid>3f6fe405-e047-4304-91d6-6eee206d1106</Uuid>
+	<Uuid>6fd6cd57-6dfe-4fc6-be0b-c74065351957</Uuid>
+	<Uuid>820d2b51-5b4a-48e7-b0b6-e46418e3c0f2</Uuid>
+	<Uuid>630818fa-8975-4b70-976f-03180dce01db</Uuid>
+	<Uuid>7c7e471c-004e-495e-a4ad-d840620ab38e</Uuid>
+	<Uuid>3e38ff63-1f70-4ec0-b42c-e879b146785d</Uuid>
+	<Uuid>b1eb86e4-14b3-405c-8257-56b80f1b485d</Uuid>
+	<Uuid>d55f9fb6-86bb-45ea-9db1-79cecfa0ce91</Uuid>
+	<Uuid>ab77aafd-8f02-4354-b789-928d45b1f73c</Uuid>
+	<Uuid>e4f14fd7-1c4a-42e9-b91d-db2415f475db</Uuid>
+	<Uuid>6d208120-6c7a-45a6-b411-402f18890d9b</Uuid>
+	<Uuid>1816cdd0-177c-4973-9e88-dd8b95318556</Uuid>
+	<Uuid>5c23f62f-06dc-46ad-8ead-688ec434e3e5</Uuid>
+	<Uuid>5c7d7990-3f35-41eb-ae16-d0c16098acc6</Uuid>
+	<Uuid>02a16c52-a834-4f30-b6af-a6aee51a294e</Uuid>
+	<Uuid>f0988929-2718-4984-a1b6-c1f2ce152f1f</Uuid>
+	<Uuid>1c9d9cfe-ea2b-43f9-8f62-dc31d8ed3ae1</Uuid>
+	<Uuid>34cb742a-8ba4-47a7-87e6-f2685fe69e97</Uuid>
+	<Uuid>4fe10751-c399-4752-94b7-30113ad45070</Uuid>
+	<Uuid>c13fe5ac-6466-446e-886a-12df1431b1eb</Uuid>
+	<Uuid>714f9ca2-426e-4bff-8569-2d18f58fdcf8</Uuid>
+	<Uuid>045aeb5f-1087-4ac7-9702-a49404e7f7e8</Uuid>
+	<Uuid>840e9a0a-de98-4b7d-a172-f9bbda2d6b98</Uuid>
+	<Uuid>e342358b-75ed-4812-9376-6043fb6cb473</Uuid>
+	<Uuid>f3d5ccdc-1bb3-466f-871d-f6b92a26cbb4</Uuid>
+	<Uuid>59acb6fb-561c-4038-b722-a596a748b3c7</Uuid>
+	<Uuid>be7e6726-05c0-4228-821d-a8df91aeb5bc</Uuid>
+	<Uuid>df4a6a60-9ce8-4c6c-91c0-ad5a5d732259</Uuid>
+	<Uuid>47491eb9-4606-42bd-8399-125a2b95fded</Uuid>
+	<Uuid>9b2d1306-5d19-439a-8f2c-b144dd7e22fa</Uuid>
+	<Uuid>ef421152-8732-4f97-9acb-c8e9a6890d5e</Uuid>
+	<Uuid>d48f8080-25b1-44f5-8322-7bf2712ff974</Uuid>
+	<Uuid>6c4de826-daad-4cd4-b703-51dfe803e822</Uuid>
+	<Uuid>01af22d6-6889-4e98-a3df-e6eddc40fc92</Uuid>
+	<Uuid>ea3b3dbe-cca2-4bde-957b-feaef7e18789</Uuid>
+	<Uuid>e737c8c6-b526-4f88-b89e-554e205b0614</Uuid>
+	<Uuid>efd24e87-d7f7-425f-9cb0-3ee17c7b2116</Uuid>
+	<Uuid>a62607e6-047e-4910-a1ec-5426bf9283b5</Uuid>
+	<Uuid>64dceb5b-de05-47c7-8e40-e9b293e80d75</Uuid>
+	<Uuid>8d51c652-6aee-4de8-ba03-47b289a13ec5</Uuid>
+	<Uuid>51d7b5ce-5664-4750-b1a0-fabcdc31e49a</Uuid>
+	<Uuid>6522e3af-aa9e-421c-b667-e11db73cd8ca</Uuid>
+	<Uuid>9ac073a0-7abf-4dff-826f-9c44d4780590</Uuid>
+	<Uuid>2da9c21c-adc7-405a-a36e-46fbd9dfcd42</Uuid>
+	<Uuid>fe4d1053-9c84-4221-bac7-cb489a7064ff</Uuid>
+	<Uuid>1f005f88-e6d7-4bdc-81fa-3acf4c89cf64</Uuid>
+	<Uuid>42dc5a7c-d7b1-4653-92b9-9359b46cc2d4</Uuid>
+	<Uuid>e25721a9-34f9-479c-a4c3-31f5ec9e117d</Uuid>
+	<Uuid>506d1de3-06df-4131-9e88-e43f1768e3d8</Uuid>
+	<Uuid>e6625695-25a2-43d0-9056-1e9a1a594b1e</Uuid>
+	<Uuid>91990287-4edf-4e38-aa6c-66d0e906807b</Uuid>
+	<Uuid>2216cdd0-177c-5678-9e88-dd8b95312234</Uuid>
+	<Uuid>1737c8c6-b526-4dd8-589e-ee4e205b06f4</Uuid>
+	<Uuid>6a43bef6-8b70-4253-a828-82c3ab399655</Uuid>
+	<Uuid>0a27038a-0f3a-48bb-b235-4a44066a1402</Uuid>
+	<Uuid>0a9ec2c3-5e18-4c0a-a183-fd86d9d9a08b</Uuid>
+	<Uuid>2216cdd0-177c-5678-9e88-dd8b95313334</Uuid>
+	<Uuid>92afa9c7-cb47-45df-8559-1b947cbeacee</Uuid>
+	<Uuid>896f4ff2-c039-43e1-8c65-183592ba63e2</Uuid>
+	<Uuid>eada5e9c-56b7-4492-b3b1-03f1eb36a209</Uuid>
+	<Uuid>2216cdd0-177c-5678-9e88-dd8b95313335</Uuid>
+	<Uuid>5b8ebeed-6b58-4c3a-8d5f-0958b1a90ce6</Uuid>
+	<Uuid>c39ae7a6-edcf-4673-923a-96829a5df80c</Uuid>
+	<Uuid>af233c46-2e37-4dd0-a79f-cc6184140b1c</Uuid>
+	<Uuid>53a0a65d-9a11-4cd9-8e3a-c6852af4d6e3</Uuid>
+	<Uuid>01593659-ae66-4c89-b2b6-9a95d1c1f509</Uuid>
+	<Uuid>59bcfe25-b83e-46ce-a0fb-32d15058bd91</Uuid>
+</ConvertersApplied>
+</AnyLogicWorkspace>
